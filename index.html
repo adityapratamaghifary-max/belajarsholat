@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#58CC02" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Sholat Yuk, Nawyan!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Amiri&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+  :root{
+    --green:#58CC02; --green-d:#4CAF00; --green-dd:#2E7D00;
+    --yellow:#FFC800; --yellow-d:#E8A600;
+    --red:#FF4B4B; --blue:#1CB0F6; --purple:#CE82FF;
+    --pink:#FF86D5; --orange:#FF9600;
+    --grey-1:#F7F7F7; --grey-2:#E5E5E5; --grey-3:#AFAFAF;
+    --dark:#3C3C3C; --darker:#1B1B1B;
+  }
+  html,body{height:100%;overflow-x:hidden;background:#F5FAFF;font-family:'Nunito',system-ui,-apple-system,sans-serif;color:var(--dark);font-weight:700}
+  .arabic{font-family:'Amiri',serif;font-weight:400;direction:rtl}
+  button{font-family:inherit;cursor:pointer;border:0;background:none}
+
+  .app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:20px}
+
+  .topbar{
+    position:sticky;top:0;z-index:40;background:#fff;padding:12px 16px;
+    display:flex;justify-content:space-between;align-items:center;
+    box-shadow:0 2px 6px rgba(0,0,0,.05);
+  }
+  .stat{display:flex;align-items:center;gap:4px;font-weight:800;font-size:16px}
+  .stat-ic{width:24px;height:24px;display:inline-block}
+  .stat.hearts{color:var(--red)}
+  .stat.streak{color:var(--orange)}
+  .stat.xp{color:var(--yellow-d)}
+
+  .mascot{display:inline-block;width:120px;height:120px}
+  .mascot-big{width:180px;height:180px}
+
+  .unit-header{
+    margin:16px 16px 8px;padding:18px 20px;border-radius:20px;
+    background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d);
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .unit-header .uh-label{font-size:11px;letter-spacing:1px;opacity:.8;font-weight:700}
+  .unit-header .uh-title{font-size:18px;font-weight:900;margin-top:2px}
+  .unit-header .uh-btn{
+    background:rgba(255,255,255,.2);color:#fff;border:2px solid rgba(255,255,255,.3);
+    padding:6px 10px;border-radius:10px;font-weight:800;font-size:12px;
+  }
+
+  .path{padding:20px 0 40px;position:relative}
+  .node-row{display:flex;justify-content:center;margin-bottom:18px;position:relative}
+  .node-row[data-offset="1"]{transform:translateX(70px)}
+  .node-row[data-offset="2"]{transform:translateX(100px)}
+  .node-row[data-offset="3"]{transform:translateX(70px)}
+  .node-row[data-offset="4"]{transform:translateX(0)}
+  .node-row[data-offset="5"]{transform:translateX(-70px)}
+  .node-row[data-offset="6"]{transform:translateX(-100px)}
+  .node-row[data-offset="7"]{transform:translateX(-70px)}
+
+  .node{
+    width:74px;height:74px;border-radius:50%;
+    display:grid;place-items:center;position:relative;cursor:pointer;
+    transition:transform .15s;
+  }
+  .node:active{transform:scale(.94)}
+  .node .ring{
+    position:absolute;inset:0;border-radius:50%;
+    border:4px solid var(--grey-2);
+  }
+  .node .ring.done{border-color:var(--yellow)}
+  .node .fill{
+    width:66px;height:66px;border-radius:50%;
+    background:var(--grey-2);
+    box-shadow:0 6px 0 var(--grey-3);
+    display:grid;place-items:center;
+    transition:transform .15s;
+  }
+  .node.current .fill{background:var(--green);box-shadow:0 6px 0 var(--green-d);animation:bounce 1.5s ease-in-out infinite}
+  .node.done .fill{background:var(--yellow);box-shadow:0 6px 0 var(--yellow-d)}
+  .node.locked .fill{background:var(--grey-2);box-shadow:0 6px 0 var(--grey-3)}
+  .node.current::after{
+    content:'MULAI';position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);
+    background:#fff;color:var(--green);padding:4px 10px;border-radius:10px;
+    border:2px solid var(--grey-2);border-bottom:4px solid var(--grey-2);
+    font-size:10px;font-weight:900;letter-spacing:1px;white-space:nowrap;
+    animation:bounce 1.5s ease-in-out infinite;
+  }
+  .node-icon{font-size:28px;color:#fff;line-height:1}
+  .node-icon svg{width:32px;height:32px}
+
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+  .lesson{position:fixed;inset:0;background:#fff;z-index:100;display:none;flex-direction:column}
+  .lesson.show{display:flex}
+  .lesson-top{padding:12px 16px;display:flex;align-items:center;gap:10px}
+  .lesson-close{background:none;border:0;color:var(--grey-3);font-size:28px;font-weight:700;width:30px;height:30px;cursor:pointer;line-height:1}
+  .progress-bar{flex:1;height:14px;background:var(--grey-2);border-radius:100px;overflow:hidden;position:relative}
+  .progress-bar .fill{height:100%;background:var(--green);border-radius:100px;transition:width .4s;position:relative}
+  .progress-bar .fill::after{content:'';position:absolute;top:2px;left:4px;right:20%;height:4px;background:rgba(255,255,255,.5);border-radius:100px}
+  .hearts-count{color:var(--red);font-weight:900;font-size:18px;display:flex;align-items:center;gap:4px}
+
+  .lesson-content{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+  .lesson-bottom{padding:16px;background:#fff;border-top:2px solid var(--grey-2)}
+
+  .big-btn{
+    width:100%;background:var(--green);color:#fff;font-weight:900;font-size:16px;
+    padding:16px;border-radius:16px;letter-spacing:1px;text-transform:uppercase;
+    box-shadow:0 4px 0 var(--green-d);transition:all .1s;cursor:pointer;
+  }
+  .big-btn:active{box-shadow:0 2px 0 var(--green-d);transform:translateY(2px)}
+  .big-btn.disabled{background:var(--grey-2);color:var(--grey-3);box-shadow:0 4px 0 var(--grey-3);cursor:not-allowed;pointer-events:none}
+  .big-btn.yellow{background:var(--yellow);box-shadow:0 4px 0 var(--yellow-d);color:#7D5300}
+
+  .step-tell{text-align:center;width:100%}
+  .step-tell .mascot{margin:20px auto;animation:float 3s ease-in-out infinite}
+  .step-tell h2{font-size:22px;font-weight:900;line-height:1.3;color:var(--darker);margin-bottom:10px;padding:0 10px}
+
+  .img-card{
+    width:100%;max-width:320px;aspect-ratio:1;
+    background:linear-gradient(135deg,#E8F5E9,#C8E6C9);
+    border-radius:24px;margin:16px auto;display:grid;place-items:center;
+    box-shadow:0 4px 0 rgba(0,0,0,.08);overflow:hidden;
+  }
+  .img-card svg{width:80%;height:80%}
+
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+  .quiz-q{font-size:22px;font-weight:900;text-align:center;margin:10px 20px 20px;line-height:1.3}
+  .quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:340px;padding:0 10px}
+  .quiz-opt{
+    background:#fff;border:2px solid var(--grey-2);border-bottom:4px solid var(--grey-2);
+    padding:20px 12px;border-radius:16px;font-weight:800;font-size:15px;color:var(--dark);
+    cursor:pointer;transition:all .1s;display:flex;flex-direction:column;align-items:center;gap:6px;
+    min-height:120px;text-align:center;
+  }
+  .quiz-opt svg{width:50px;height:50px}
+  .quiz-opt:active{transform:translateY(1px);border-bottom-width:3px}
+  .quiz-opt.selected{background:#DDF4FF;border-color:var(--blue);border-bottom-color:var(--blue);color:var(--blue)}
+  .quiz-opt.correct{background:#D7FFB8;border-color:var(--green);border-bottom-color:var(--green-d);color:var(--green-dd)}
+  .quiz-opt.wrong{background:#FFDFE0;border-color:var(--red);border-bottom-color:#CC3333;color:var(--red)}
+
+  .listen-card{
+    width:100%;max-width:340px;background:#fff;border:2px solid var(--grey-2);
+    border-radius:20px;padding:24px;margin:20px 10px;text-align:center;
+  }
+  .listen-card .ar{font-size:28px;color:var(--green-dd);line-height:2;margin-bottom:10px;font-family:'Amiri',serif;font-weight:400;direction:rtl}
+  .listen-card .tr{font-size:16px;color:#555;font-style:italic;line-height:1.5;margin-bottom:8px;font-weight:700}
+  .play-btn{
+    background:var(--blue);color:#fff;padding:14px 20px;border-radius:100px;
+    font-weight:900;font-size:15px;display:inline-flex;align-items:center;gap:8px;
+    box-shadow:0 4px 0 #1589C4;margin:10px 4px;cursor:pointer;
+  }
+  .play-btn:active{box-shadow:0 2px 0 #1589C4;transform:translateY(2px)}
+  .play-btn.playing{background:var(--orange);box-shadow:0 4px 0 #D47C00}
+
+  .feedback-bar{padding:14px 16px;background:#F7F7F7;display:flex;justify-content:space-between;align-items:center}
+  .feedback-bar.correct{background:#D7FFB8}
+  .feedback-bar.wrong{background:#FFDFE0}
+  .feedback-text{font-weight:900;font-size:16px}
+  .feedback-bar.correct .feedback-text{color:var(--green-dd)}
+  .feedback-bar.wrong .feedback-text{color:var(--red)}
+
+  .victory{text-align:center;padding:40px 20px}
+  .victory h1{font-size:28px;font-weight:900;color:var(--green-dd);margin:20px 0 8px}
+  .victory p{color:var(--grey-3);font-size:16px}
+  .victory-stats{display:flex;justify-content:center;gap:12px;margin:24px 0}
+  .victory-stat{flex:1;max-width:100px;background:#FFF8E1;border:2px solid var(--yellow);border-bottom:4px solid var(--yellow-d);border-radius:16px;padding:14px 6px}
+  .victory-stat .n{font-size:24px;font-weight:900;color:var(--yellow-d)}
+  .victory-stat .l{font-size:11px;color:var(--grey-3);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+
+  .confetti{position:fixed;width:10px;height:14px;top:-20px;z-index:999;animation:fall 3s linear forwards;pointer-events:none}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+  .stars-row{display:flex;justify-content:center;gap:10px;margin:20px 0}
+  .star-big{width:56px;height:56px;opacity:.3;transition:all .4s}
+  .star-big.lit{opacity:1;animation:pop .5s ease-out}
+  @keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+
+  .parent-btn{position:fixed;bottom:20px;right:20px;z-index:30;width:52px;height:52px;background:#fff;border-radius:50%;box-shadow:0 4px 12px rgba(0,0,0,.15);display:grid;place-items:center;cursor:pointer}
+  .parent-btn svg{width:28px;height:28px;fill:var(--grey-3)}
+
+  .sheet{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.15);padding:20px;z-index:200;max-height:80vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s}
+  .sheet.show{transform:translateY(0)}
+  .sheet-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  .sheet-hdr h3{font-size:18px;font-weight:900}
+  .sheet-close{font-size:24px;color:var(--grey-3);cursor:pointer;line-height:1;padding:0;width:30px;height:30px}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat-box{background:#F7F7F7;border-radius:12px;padding:14px;text-align:center}
+  .stat-box .n{font-size:26px;font-weight:900;color:var(--green-dd)}
+  .stat-box .l{font-size:11px;color:var(--grey-3);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+  .tip{background:#E8F5E9;border-left:4px solid var(--green);border-radius:8px;padding:12px;margin-top:10px;font-size:13px;line-height:1.4;color:#2E4E2F;font-weight:600}
+  .tip b{color:var(--green-dd)}
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:150;display:none}
+  .overlay.show{display:block}
+
+  .welcome{position:fixed;inset:0;background:linear-gradient(180deg,#58CC02 0%,#4CAF00 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:500;padding:30px;text-align:center}
+  .welcome h1{font-size:32px;font-weight:900;margin:20px 0 8px}
+  .welcome p{font-size:16px;opacity:.95;margin-bottom:20px}
+  .welcome .big-btn{background:#fff;color:var(--green-dd);box-shadow:0 4px 0 rgba(0,0,0,.15);max-width:260px}
+  .name-input{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);color:#fff;padding:14px;border-radius:14px;font-family:inherit;font-size:18px;font-weight:800;width:100%;max-width:260px;margin:10px 0;text-align:center}
+  .name-input::placeholder{color:rgba(255,255,255,.6)}
+  .name-input:focus{outline:none;border-color:#fff}
+</style>
+</head>
+<body>
+
+<div class="welcome" id="welcome">
+  <svg class="mascot mascot-big" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="165" rx="50" ry="20" fill="rgba(0,0,0,.15)"/>
+    <rect x="65" y="100" width="70" height="60" rx="20" fill="#fff"/>
+    <circle cx="100" cy="80" r="42" fill="#FFD4A8"/>
+    <path d="M60 75 Q60 45 100 42 Q140 45 140 75 L140 80 Q140 82 138 82 L62 82 Q60 82 60 80 Z" fill="#1B5E20"/>
+    <ellipse cx="100" cy="45" rx="30" ry="5" fill="#2E7D32"/>
+    <circle cx="85" cy="82" r="4" fill="#333"/>
+    <circle cx="115" cy="82" r="4" fill="#333"/>
+    <circle cx="86" cy="80" r="1.5" fill="#fff"/>
+    <circle cx="116" cy="80" r="1.5" fill="#fff"/>
+    <circle cx="75" cy="95" r="6" fill="#FF9999" opacity=".5"/>
+    <circle cx="125" cy="95" r="6" fill="#FF9999" opacity=".5"/>
+    <path d="M85 100 Q100 112 115 100" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="55" cy="115" r="10" fill="#FFD4A8"/>
+    <circle cx="145" cy="115" r="10" fill="#FFD4A8"/>
+  </svg>
+  <h1>Assalamualaikum!</h1>
+  <p>Yuk belajar sholat bareng aku!</p>
+  <input class="name-input" id="nameInput" placeholder="Nama kamu..." value="Nawyan" />
+  <button class="big-btn" onclick="startApp()">AYO MULAI!</button>
+</div>
+
+<div class="app" id="app" style="display:none">
+  <div class="topbar">
+    <div class="stat hearts"><svg class="stat-ic" viewBox="0 0 24 24" fill="#FF4B4B"><path d="M12 21s-7-4.5-9.3-9.2C1.2 8.8 3 5 7 5c2 0 3.5 1 5 3 1.5-2 3-3 5-3 4 0 5.8 3.8 4.3 6.8C19 16.5 12 21 12 21z"/></svg><span id="heartsCount">5</span></div>
+    <div class="stat streak"><svg class="stat-ic" viewBox="0 0 24 24" fill="#FF9600"><path d="M12 2s-5 6-5 11c0 3.3 2.2 6 5 6s5-2.7 5-6c0-5-5-11-5-11z"/></svg><span id="streakCount">0</span></div>
+    <div class="stat xp"><svg class="stat-ic" viewBox="0 0 24 24" fill="#FFC800" stroke="#E8A600" stroke-width="1"><path d="M12 2l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><span id="xpCount">0</span></div>
+  </div>
+  <div id="pathContainer"></div>
+</div>
+
+<button class="parent-btn" onclick="toggleParent()" id="parentBtn" style="display:none">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+</button>
+
+<div class="lesson" id="lesson">
+  <div class="lesson-top">
+    <button class="lesson-close" onclick="closeLesson()">×</button>
+    <div class="progress-bar"><div class="fill" id="progFill" style="width:0%"></div></div>
+    <div class="hearts-count"><svg style="width:20px;height:20px" viewBox="0 0 24 24" fill="#FF4B4B"><path d="M12 21s-7-4.5-9.3-9.2C1.2 8.8 3 5 7 5c2 0 3.5 1 5 3 1.5-2 3-3 5-3 4 0 5.8 3.8 4.3 6.8C19 16.5 12 21 12 21z"/></svg><span id="lessonHearts">5</span></div>
+  </div>
+  <div class="lesson-content" id="stepContent"></div>
+  <div class="lesson-bottom" id="lessonBottom"></div>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleParent()"></div>
+<div class="sheet" id="parentSheet">
+  <div class="sheet-hdr">
+    <h3>Panduan Orang Tua</h3>
+    <button class="sheet-close" onclick="toggleParent()">×</button>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-box"><div class="n" id="pSt1">0</div><div class="l">Pelajaran</div></div>
+    <div class="stat-box"><div class="n" id="pSt2">0</div><div class="l">Bintang</div></div>
+    <div class="stat-box"><div class="n" id="pSt3">0%</div><div class="l">Progress</div></div>
+    <div class="stat-box"><div class="n" id="pSt4">0</div><div class="l">Hari Beruntun</div></div>
+  </div>
+  <div class="tip"><b>💡 Tips:</b> <span id="tipText"></span></div>
+  <div class="tip"><b>📖 Yang sedang dipelajari:</b> <span id="currentLesson"></span></div>
+  <div class="tip"><b>✅ Cara menemani:</b> Duduk di samping anak, baca teks bersama, beri pujian spesifik saat jawab benar — "Wah hebat, Nawyan sudah tahu!"</div>
+  <button class="big-btn" style="background:#AFAFAF;box-shadow:0 4px 0 #777;margin-top:16px" onclick="resetProgress()">RESET PROGRESS</button>
+</div>
+
+<script>
+const SAVE_KEY='sholat_duo_v2';
+function loadState(){try{const s=localStorage.getItem(SAVE_KEY);if(s)return{...defaultState(),...JSON.parse(s)};}catch(e){}return defaultState();}
+function defaultState(){return{name:'Nawyan',stars:0,xp:0,hearts:5,streak:0,lastDate:null,completed:[],started:false,lastPlayed:null};}
+let state=loadState();
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch(e){}}
+
+const ICONS={
+  allah:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FFC800"/><text x="50" y="68" text-anchor="middle" font-size="48" font-family="Amiri" fill="#B85C00">ﷲ</text></svg>',
+  star:'<svg viewBox="0 0 100 100"><path d="M50 10 L60 40 L92 40 L66 58 L76 90 L50 72 L24 90 L34 58 L8 40 L40 40 Z" fill="#FFC800" stroke="#E8A600" stroke-width="3"/></svg>',
+  heart:'<svg viewBox="0 0 100 100"><path d="M50 85 C 20 65 10 45 10 30 C 10 15 22 10 32 10 C 40 10 48 15 50 25 C 52 15 60 10 68 10 C 78 10 90 15 90 30 C 90 45 80 65 50 85 Z" fill="#FF4B4B"/></svg>',
+  mosque:'<svg viewBox="0 0 100 100"><rect x="20" y="50" width="60" height="40" fill="#4CAF00"/><circle cx="50" cy="45" r="18" fill="#FFC800"/><rect x="46" y="20" width="8" height="25" fill="#FFC800"/><circle cx="50" cy="18" r="5" fill="#FFC800"/><rect x="10" y="55" width="6" height="35" fill="#4CAF00"/><rect x="84" y="55" width="6" height="35" fill="#4CAF00"/></svg>',
+  water:'<svg viewBox="0 0 100 100"><path d="M50 15 C 35 35 25 55 25 68 C 25 82 36 92 50 92 C 64 92 75 82 75 68 C 75 55 65 35 50 15 Z" fill="#1CB0F6"/><ellipse cx="45" cy="50" rx="6" ry="10" fill="#fff" opacity=".4"/></svg>',
+  hand:'<svg viewBox="0 0 100 100"><path d="M35 80 L35 50 C 35 48 37 46 39 46 C 41 46 43 48 43 50 L43 30 C 43 28 45 26 47 26 C 49 26 51 28 51 30 L51 28 C 51 26 53 24 55 24 C 57 24 59 26 59 28 L59 40 C 59 38 61 36 63 36 C 65 36 67 38 67 40 L67 70 C 67 80 60 90 50 90 C 42 90 35 85 35 80 Z" fill="#FFD4A8" stroke="#C9A37A" stroke-width="2"/></svg>',
+  book:'<svg viewBox="0 0 100 100"><rect x="15" y="20" width="70" height="60" rx="4" fill="#4CAF00"/><rect x="48" y="20" width="4" height="60" fill="#2E7D00"/><rect x="22" y="30" width="22" height="2" fill="#fff" opacity=".7"/><rect x="22" y="36" width="18" height="2" fill="#fff" opacity=".7"/><rect x="56" y="30" width="22" height="2" fill="#fff" opacity=".7"/></svg>',
+  flower:'<svg viewBox="0 0 100 100"><circle cx="50" cy="30" r="14" fill="#FF86D5"/><circle cx="30" cy="50" r="14" fill="#FF86D5"/><circle cx="70" cy="50" r="14" fill="#FF86D5"/><circle cx="50" cy="70" r="14" fill="#FF86D5"/><circle cx="50" cy="50" r="12" fill="#FFC800"/><rect x="47" y="70" width="6" height="25" fill="#4CAF00"/></svg>',
+  sun:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="22" fill="#FFC800"/><g stroke="#FFC800" stroke-width="4" stroke-linecap="round"><line x1="50" y1="10" x2="50" y2="22"/><line x1="50" y1="78" x2="50" y2="90"/><line x1="10" y1="50" x2="22" y2="50"/><line x1="78" y1="50" x2="90" y2="50"/><line x1="22" y1="22" x2="30" y2="30"/><line x1="70" y1="70" x2="78" y2="78"/><line x1="78" y1="22" x2="70" y2="30"/><line x1="22" y1="78" x2="30" y2="70"/></g></svg>',
+  moon:'<svg viewBox="0 0 100 100"><path d="M60 15 A 40 40 0 1 0 85 60 A 30 30 0 1 1 60 15 Z" fill="#FFC800"/></svg>',
+  bird:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="55" rx="25" ry="18" fill="#1CB0F6"/><circle cx="65" cy="45" r="12" fill="#1CB0F6"/><polygon points="75,45 88,42 75,48" fill="#FFC800"/><circle cx="68" cy="43" r="2" fill="#333"/></svg>',
+  car:'<svg viewBox="0 0 100 100"><rect x="15" y="45" width="70" height="25" rx="5" fill="#FF4B4B"/><rect x="25" y="30" width="50" height="20" rx="8" fill="#FF4B4B"/><rect x="30" y="35" width="15" height="12" fill="#DDF4FF"/><rect x="55" y="35" width="15" height="12" fill="#DDF4FF"/><circle cx="30" cy="75" r="8" fill="#333"/><circle cx="70" cy="75" r="8" fill="#333"/></svg>',
+  toilet:'<svg viewBox="0 0 100 100"><rect x="30" y="30" width="40" height="25" rx="4" fill="#DDD"/><rect x="28" y="52" width="44" height="8" fill="#BBB"/><rect x="35" y="60" width="30" height="25" rx="4" fill="#DDD"/></svg>',
+  food:'<svg viewBox="0 0 100 100"><circle cx="50" cy="55" r="30" fill="#FFC800"/><circle cx="50" cy="55" r="22" fill="#FF9600"/></svg>',
+  bed:'<svg viewBox="0 0 100 100"><rect x="10" y="55" width="80" height="20" fill="#8B4513"/><rect x="15" y="45" width="25" height="15" rx="5" fill="#F5DEB3"/><rect x="40" y="40" width="45" height="18" rx="4" fill="#CE82FF"/></svg>',
+};
+
+const UNITS=[
+  {n:1,title:'Allah Sayang Kita',color:'#58CC02',colorD:'#4CAF00',lessons:[{t:'Siapa Allah?',ic:ICONS.allah},{t:'Nabi Muhammad',ic:ICONS.heart},{t:'5 Rukun Islam',ic:ICONS.mosque},{t:'Cerita Sholat',ic:ICONS.star}]},
+  {n:2,title:'Bersih Dulu',color:'#1CB0F6',colorD:'#1589C4',lessons:[{t:'Sebelum Sholat',ic:ICONS.water},{t:'Baju Sholat',ic:ICONS.hand},{t:'Bersih & Kotor',ic:ICONS.water},{t:'Kamar Mandi',ic:ICONS.toilet}]},
+  {n:3,title:'Ayo Wudhu',color:'#1CB0F6',colorD:'#1589C4',lessons:[{t:'Mulai Wudhu',ic:ICONS.water},{t:'Kumur & Hidung',ic:ICONS.water},{t:'Basuh Muka',ic:ICONS.water},{t:'Wudhu Lengkap!',ic:ICONS.water}]},
+  {n:4,title:'Mulai Sholat',color:'#FFC800',colorD:'#E8A600',lessons:[{t:'Niat Sholat',ic:ICONS.star},{t:'Takbir',ic:ICONS.star},{t:'Doa Iftitah 1',ic:ICONS.book},{t:'Doa Iftitah 2',ic:ICONS.book}]},
+  {n:5,title:'Al-Fatihah',color:'#CE82FF',colorD:'#A964D6',lessons:[{t:'Fatihah Awal',ic:ICONS.book},{t:'Fatihah Utuh',ic:ICONS.book},{t:'An-Nas & Falaq',ic:ICONS.book},{t:'Ikhlas & Kautsar',ic:ICONS.book}]},
+  {n:6,title:'Surat & Bacaan',color:'#CE82FF',colorD:'#A964D6',lessons:[{t:'Ashr & Maun',ic:ICONS.book},{t:'Fil & Quraisy',ic:ICONS.book},{t:"Bacaan Ruku'",ic:ICONS.mosque},{t:'Bacaan Sujud',ic:ICONS.mosque}]},
+  {n:7,title:'Gerakan Sholat',color:'#FF9600',colorD:'#D47C00',lessons:[{t:'Tasyahud Awal',ic:ICONS.book},{t:'Tasyahud Akhir',ic:ICONS.book},{t:'Duduk & Salam',ic:ICONS.star},{t:'Sholat 2 Rakaat',ic:ICONS.mosque}]},
+  {n:8,title:'Rakaat Sholat',color:'#FF9600',colorD:'#D47C00',lessons:[{t:'Subuh',ic:ICONS.sun},{t:'Maghrib',ic:ICONS.moon},{t:'Dzuhur & Ashar',ic:ICONS.sun},{t:'Adzan',ic:ICONS.mosque}]},
+  {n:9,title:'5 Waktu Sehari',color:'#58CC02',colorD:'#4CAF00',lessons:[{t:'Subuh Rutin',ic:ICONS.sun},{t:'+ Dzuhur',ic:ICONS.sun},{t:'+ Ashar',ic:ICONS.sun},{t:'5 Waktu Penuh!',ic:ICONS.mosque}]},
+  {n:10,title:'Dzikir Sholat',color:'#FF4B4B',colorD:'#CC3333',lessons:[{t:'Istighfar',ic:ICONS.heart},{t:'Tasbih 33x',ic:ICONS.star},{t:'Ayat Kursi',ic:ICONS.book},{t:'Doa untuk Ortu',ic:ICONS.heart}]},
+  {n:11,title:'Sholat Sunnah',color:'#FF86D5',colorD:'#E75CB8',lessons:[{t:'Rawatib',ic:ICONS.star},{t:'Dhuha',ic:ICONS.sun},{t:'Witir',ic:ICONS.moon},{t:'Sholat Jumat',ic:ICONS.mosque}]},
+  {n:12,title:'LULUS!',color:'#FFC800',colorD:'#E8A600',lessons:[{t:'Pembatal Sholat',ic:ICONS.book},{t:'Sujud Sahwi',ic:ICONS.mosque},{t:'Review Semua',ic:ICONS.book},{t:'UPACARA LULUS',ic:ICONS.star}]}
+];
+
+const LESSONS_DATA={
+  '1-1':[
+    {type:'tell',img:ICONS.allah,text:'Halo! Kita mau belajar tentang <b>Allah</b>.'},
+    {type:'tell',img:ICONS.sun,text:'Siapa yang buat matahari?<br/><b>Allah!</b>'},
+    {type:'tell',img:ICONS.flower,text:'Siapa yang buat bunga cantik?<br/><b>Allah juga!</b>'},
+    {type:'tell',img:ICONS.bird,text:'Siapa yang buat burung bisa terbang?<br/><b>Allah Yang Maha Hebat!</b>'},
+    {type:'quiz',q:'Siapa yang menciptakan semua?',opts:[{ic:ICONS.allah,text:'Allah',correct:true},{ic:ICONS.car,text:'Mobil'},{ic:ICONS.bird,text:'Burung'},{ic:ICONS.flower,text:'Bunga'}]},
+    {type:'tell',img:ICONS.heart,text:'<b>Allah sayang sama kamu!</b> Itu kenapa kita sholat.'},
+    {type:'quiz',q:'Kenapa kita sholat?',opts:[{ic:ICONS.heart,text:'Allah sayang kita',correct:true},{ic:ICONS.food,text:'Karena lapar'},{ic:ICONS.bed,text:'Karena ngantuk'}]}
+  ],
+  '1-2':[
+    {type:'tell',img:ICONS.heart,text:'Kenalkan <b>Nabi Muhammad ﷺ</b>.'},
+    {type:'tell',img:ICONS.star,text:'Beliau <b>sangat sayang</b> sama anak-anak.'},
+    {type:'tell',img:ICONS.mosque,text:'Nabi mengajari kita <b>cara sholat</b>.'},
+    {type:'listen',ar:'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ',tr:'Allahumma sholli ala Muhammad',arti:'Ya Allah, berkahi Nabi Muhammad',speak:'Allahumma sholli ala Muhammad'},
+    {type:'quiz',q:'Siapa mengajari sholat?',opts:[{ic:ICONS.heart,text:'Nabi Muhammad',correct:true},{ic:ICONS.car,text:'Supir'},{ic:ICONS.bird,text:'Burung'}]}
+  ],
+  '1-3':[
+    {type:'tell',img:ICONS.mosque,text:'Islam punya <b>5 rukun</b>. Ayo hitung!'},
+    {type:'tell',img:ICONS.star,text:'<b>1. Syahadat</b>'},
+    {type:'tell',img:ICONS.mosque,text:'<b>2. Sholat</b> (5x sehari)'},
+    {type:'tell',img:ICONS.heart,text:'<b>3. Zakat</b> (berbagi)'},
+    {type:'tell',img:ICONS.sun,text:'<b>4. Puasa</b> (Ramadhan)'},
+    {type:'tell',img:ICONS.star,text:'<b>5. Haji</b> (ke Mekkah)'},
+    {type:'quiz',q:'Berapa rukun Islam?',opts:[{ic:ICONS.star,text:'3'},{ic:ICONS.star,text:'5',correct:true},{ic:ICONS.star,text:'10'}]}
+  ],
+  '1-4':[
+    {type:'tell',img:ICONS.moon,text:'Dulu Nabi <b>naik ke langit</b> malam-malam.'},
+    {type:'tell',img:ICONS.star,text:'Bertemu para nabi dan <b>Allah</b>.'},
+    {type:'tell',img:ICONS.mosque,text:'Allah beri hadiah: <b>sholat 5x sehari</b>!'},
+    {type:'tell',img:ICONS.heart,text:'Jadi sholat itu <b>hadiah Allah</b>!'},
+    {type:'quiz',q:'Sholat itu apa?',opts:[{ic:ICONS.heart,text:'Hadiah Allah',correct:true},{ic:ICONS.food,text:'Makanan'},{ic:ICONS.car,text:'Mainan'}]}
+  ],
+  '2-1':[
+    {type:'tell',img:ICONS.water,text:'Sebelum sholat harus <b>bersih</b>!'},
+    {type:'tell',img:ICONS.hand,text:'Badan bersih, baju bersih, tempat bersih.'},
+    {type:'quiz',q:'Apa yang harus bersih?',opts:[{ic:ICONS.hand,text:'Badan & baju',correct:true},{ic:ICONS.car,text:'Mobil'},{ic:ICONS.food,text:'Makanan'}]}
+  ],
+  '2-2':[
+    {type:'tell',img:ICONS.mosque,text:'Pakai <b>baju khusus sholat</b>.'},
+    {type:'tell',img:ICONS.star,text:'Anak laki: peci & baju panjang.'},
+    {type:'quiz',q:'Baju sholat harus?',opts:[{ic:ICONS.star,text:'Rapi & bersih',correct:true},{ic:ICONS.food,text:'Ada sausnya'}]}
+  ],
+  '2-3':[
+    {type:'tell',img:ICONS.water,text:'Najis itu <b>kotor</b> menurut agama.'},
+    {type:'tell',img:ICONS.toilet,text:'Najis: pipis, pup, darah.'},
+    {type:'tell',img:ICONS.water,text:'Kena najis? <b>Cuci pakai air!</b>'},
+    {type:'quiz',q:'Mana yang najis?',opts:[{ic:ICONS.toilet,text:'Pipis',correct:true},{ic:ICONS.water,text:'Air'},{ic:ICONS.flower,text:'Bunga'}]}
+  ],
+  '2-4':[
+    {type:'tell',img:ICONS.toilet,text:'Masuk kamar mandi kaki <b>kiri</b> dulu.'},
+    {type:'listen',ar:'اللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْخُبْثِ وَالْخَبَائِثِ',tr:'Allahumma inni a\'udzu bika minal khubutsi wal khabaa-its',arti:'Ya Allah, lindungi aku',speak:'Allahumma inni a\'udzu bika minal khubutsi wal khabaa-its'},
+    {type:'tell',img:ICONS.water,text:'Selesai? <b>Cebok pakai air</b> sampai bersih.'},
+    {type:'listen',ar:'غُفْرَانَكَ',tr:'Ghufraanaka',arti:'Aku mohon ampun-Mu',speak:'Ghufranaka'}
+  ],
+  '3-1':[
+    {type:'tell',img:ICONS.water,text:'<b>Wudhu</b> = cuci-cuci sebelum sholat!'},
+    {type:'tell',img:ICONS.hand,text:'Pakai <b>air bersih</b> ya.'},
+    {type:'listen',ar:'نَوَيْتُ الْوُضُوْءَ',tr:'Nawaitul wudhuu-a',arti:'Aku niat wudhu',speak:'Nawaitul wudhuu-a lillahi ta\'ala'},
+    {type:'quiz',q:'Wudhu pakai apa?',opts:[{ic:ICONS.water,text:'Air',correct:true},{ic:ICONS.food,text:'Susu'},{ic:ICONS.bird,text:'Udara'}]}
+  ],
+  '3-2':[
+    {type:'tell',img:ICONS.hand,text:'1. Cuci <b>telapak tangan</b> 3x.'},
+    {type:'tell',img:ICONS.water,text:'2. <b>Kumur-kumur</b> 3x.'},
+    {type:'tell',img:ICONS.water,text:'3. <b>Hirup air ke hidung</b> 3x.'},
+    {type:'quiz',q:'Setelah cuci tangan?',opts:[{ic:ICONS.water,text:'Kumur-kumur',correct:true},{ic:ICONS.bed,text:'Tidur'},{ic:ICONS.food,text:'Makan'}]}
+  ],
+  '3-3':[
+    {type:'tell',img:ICONS.water,text:'4. <b>Basuh muka</b> 3x dari dahi ke dagu.'},
+    {type:'tell',img:ICONS.hand,text:'5. Basuh <b>tangan kanan</b> ke siku 3x, lalu kiri.'},
+    {type:'quiz',q:'Berapa kali basuh muka?',opts:[{ic:ICONS.star,text:'3 kali',correct:true},{ic:ICONS.star,text:'10 kali'},{ic:ICONS.star,text:'100 kali'}]}
+  ],
+  '3-4':[
+    {type:'tell',img:ICONS.water,text:'7. <b>Usap kepala</b> 1x.'},
+    {type:'tell',img:ICONS.water,text:'8. <b>Usap telinga</b>.'},
+    {type:'tell',img:ICONS.water,text:'9. Basuh <b>kaki</b> kanan & kiri 3x.'},
+    {type:'listen',ar:'أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ',tr:'Asyhadu alla ilaaha illallaah',arti:'Aku bersaksi tiada Tuhan selain Allah',speak:'Asyhadu alla ilaha illallah'},
+    {type:'tell',img:ICONS.star,text:'<b>Wudhu selesai!</b> Siap sholat!'}
+  ],
+  '4-1':[
+    {type:'tell',img:ICONS.mosque,text:'<b>Niat</b> di dalam hati.'},
+    {type:'tell',img:ICONS.star,text:'Subuh: niatnya sholat Subuh 2 rakaat.'},
+    {type:'listen',ar:'أُصَلِّيْ فَرْضَ الصُّبْحِ',tr:'Usholli fardhas shubhi',arti:'Aku sholat Subuh fardhu',speak:'Usholli fardhas shubhi rok\'ataini lillahi ta\'ala'}
+  ],
+  '4-2':[
+    {type:'tell',img:ICONS.hand,text:'Angkat <b>kedua tangan</b> sejajar telinga.'},
+    {type:'listen',ar:'اللهُ أَكْبَرُ',tr:'Allaahu akbar',arti:'Allah Maha Besar',speak:'Allahu Akbar'},
+    {type:'tell',img:ICONS.star,text:'Tangan <b>disedekap</b> di dada.'}
+  ],
+  '4-3':[
+    {type:'tell',img:ICONS.book,text:'Baca <b>Doa Iftitah</b>.'},
+    {type:'listen',ar:'اللهُ أَكْبَرُ كَبِيْرًا',tr:'Allaahu akbar kabiiraa',arti:'Allah Maha Besar',speak:'Allahu Akbar kabira'},
+    {type:'listen',ar:'وَالْحَمْدُ لِلهِ كَثِيْرًا',tr:'Walhamdu lillaahi katsiiraa',arti:'Segala puji bagi Allah',speak:'Walhamdu lillahi katsira'}
+  ],
+  '4-4':[
+    {type:'listen',ar:'وَسُبْحَانَ اللهِ بُكْرَةً وَأَصِيْلًا',tr:'Wa subhaanallaahi bukrataw wa ashiilaa',arti:'Maha Suci Allah pagi dan petang',speak:'Wa subhanallahi bukrataw wa ashila'},
+    {type:'tell',img:ICONS.star,text:'<b>Hebat!</b> Pembuka sholat sudah bisa!'}
+  ],
+  '5-1':[
+    {type:'tell',img:ICONS.book,text:'<b>Al-Fatihah</b> surat pertama Al-Quran.'},
+    {type:'listen',ar:'بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ',tr:'Bismillaahir rahmaanir rahiim',arti:'Dengan nama Allah',speak:'Bismillahir rahmanir rahim'},
+    {type:'listen',ar:'اَلْحَمْدُ لِلهِ رَبِّ الْعَالَمِيْنَ',tr:'Alhamdu lillaahi rabbil \'aalamiin',arti:'Puji bagi Allah',speak:'Alhamdu lillahi rabbil alamin'}
+  ],
+  '5-2':[
+    {type:'listen',ar:'اَلرَّحْمٰنِ الرَّحِيْمِ',tr:'Ar-rahmaanir rahiim',arti:'Maha Pengasih Penyayang',speak:'Ar-rahmanir rahim'},
+    {type:'listen',ar:'مَالِكِ يَوْمِ الدِّيْنِ',tr:'Maaliki yaumid diin',arti:'Penguasa hari akhir',speak:'Maliki yaumid din'},
+    {type:'listen',ar:'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِيْنُ',tr:'Iyyaaka na\'budu wa iyyaaka nasta\'iin',arti:'Hanya pada-Mu menyembah',speak:'Iyyaaka na\'budu wa iyyaaka nasta\'in'},
+    {type:'listen',ar:'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ',tr:'Ihdinash shiraathal mustaqiim',arti:'Tunjukan jalan lurus',speak:'Ihdinash shirathal mustaqim'}
+  ],
+  '5-3':[
+    {type:'listen',ar:'قُلْ أَعُوْذُ بِرَبِّ النَّاسِ',tr:'Qul a\'uudzu bi rabbin naas',arti:'Aku berlindung kepada Tuhan manusia',speak:'Qul a\'udzu birabbin nas'},
+    {type:'tell',img:ICONS.heart,text:'<b>An-Nas</b> untuk perlindungan.'},
+    {type:'listen',ar:'قُلْ أَعُوْذُ بِرَبِّ الْفَلَقِ',tr:'Qul a\'uudzu bi rabbil falaq',arti:'Aku berlindung kepada Tuhan subuh',speak:'Qul a\'udzu birabbil falaq'}
+  ],
+  '5-4':[
+    {type:'listen',ar:'قُلْ هُوَ اللهُ أَحَدٌ',tr:'Qul huwallaahu ahad',arti:'Allah itu satu',speak:'Qul huwallahu ahad'},
+    {type:'listen',ar:'اللهُ الصَّمَدُ',tr:'Allaahush shamad',arti:'Allah tempat bergantung',speak:'Allahush shamad'},
+    {type:'listen',ar:'إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ',tr:'Innaa a\'thainaakal kautsar',arti:'Kami beri nikmat banyak',speak:'Innaa a\'thainaakal kautsar'}
+  ],
+  '6-3':[
+    {type:'tell',img:ICONS.mosque,text:'<b>Ruku\'</b>: badan membungkuk, tangan pegang lutut.'},
+    {type:'listen',ar:'سُبْحَانَ رَبِّيَ الْعَظِيْمِ وَبِحَمْدِهِ',tr:'Subhaana rabbiyal \'azhiimi wa bi hamdih',arti:'Maha Suci Tuhan Maha Agung',speak:'Subhana rabbiyal adzimi wa bihamdih'}
+  ],
+  '6-4':[
+    {type:'tell',img:ICONS.mosque,text:'<b>Sujud</b>: dahi menyentuh lantai.'},
+    {type:'listen',ar:'سُبْحَانَ رَبِّيَ الْأَعْلَى وَبِحَمْدِهِ',tr:'Subhaana rabbiyal a\'laa wa bi hamdih',arti:'Maha Suci Tuhan Maha Tinggi',speak:'Subhana rabbiyal a\'la wa bihamdih'}
+  ],
+  '7-4':[
+    {type:'tell',img:ICONS.mosque,text:'Sekarang <b>gabung semua</b> jadi sholat utuh!'},
+    {type:'tell',img:ICONS.star,text:'Niat → Takbir → Iftitah → Fatihah → Ruku\' → Sujud → Ulang → Tasyahud → Salam'},
+    {type:'quiz',q:'Setelah Takbir, apa?',opts:[{ic:ICONS.book,text:'Doa Iftitah',correct:true},{ic:ICONS.bed,text:'Tidur'},{ic:ICONS.food,text:'Makan'}]},
+    {type:'tell',img:ICONS.heart,text:'<b>Selamat!</b> Sudah bisa sholat 2 rakaat!'}
+  ],
+  '10-1':[
+    {type:'tell',img:ICONS.heart,text:'Setelah salam, baca <b>istighfar 3x</b>.'},
+    {type:'listen',ar:'أَسْتَغْفِرُ اللهَ الْعَظِيْمَ',tr:'Astaghfirullaahal \'azhiim',arti:'Aku mohon ampun Allah',speak:'Astaghfirullahal azhim'}
+  ],
+  '10-2':[
+    {type:'listen',ar:'سُبْحَانَ اللهِ',tr:'Subhaanallaah (33x)',arti:'Maha Suci Allah',speak:'Subhanallah'},
+    {type:'listen',ar:'اَلْحَمْدُ لِلهِ',tr:'Alhamdulillaah (33x)',arti:'Puji bagi Allah',speak:'Alhamdulillah'},
+    {type:'listen',ar:'اللهُ أَكْبَرُ',tr:'Allaahu akbar (33x)',arti:'Allah Maha Besar',speak:'Allahu akbar'}
+  ],
+  '10-4':[
+    {type:'tell',img:ICONS.heart,text:'Doakan <b>orang tua</b>mu!'},
+    {type:'listen',ar:'رَبِّ اغْفِرْ لِيْ وَلِوَالِدَيَّ',tr:'Rabbighfirlii wa liwaalidayya warhamhumaa kamaa rabbayaanii shaghiiraa',arti:'Ya Allah sayangi aku dan orang tuaku',speak:'Rabbighfirli wa liwaalidayya warhamhuma kamaa rabbayani shaghira'}
+  ],
+  '12-4':[
+    {type:'tell',img:ICONS.star,text:'<b>SELAMAT!</b> Kamu sudah LULUS!'},
+    {type:'tell',img:ICONS.mosque,text:'Sekarang sholat adalah <b>bagian hidup kamu</b>.'},
+    {type:'tell',img:ICONS.heart,text:'Peluk ayah & ibu, ucapkan terima kasih!'}
+  ]
+};
+
+function stepsFor(unit,li){
+  const k=`${unit.n}-${li+1}`;
+  if(LESSONS_DATA[k]) return LESSONS_DATA[k];
+  const l=unit.lessons[li];
+  return[
+    {type:'tell',img:l.ic,text:`Ayo belajar <b>${l.t}</b>!`},
+    {type:'tell',img:ICONS.star,text:`Bagian dari ${unit.title}.`},
+    {type:'quiz',q:'Siap belajar?',opts:[{ic:ICONS.heart,text:'Siap!',correct:true},{ic:ICONS.bed,text:'Mau tidur'}]}
+  ];
+}
+
+const TIPS=[
+  'Duduk di samping anak. Keteladanan > instruksi.',
+  'Baca teks bersama dengan suara ekspresif.',
+  'Puji spesifik: "Wah hafal cepat!"',
+  'Kalau salah, cukup tunjukkan yang benar.',
+  '1 pelajaran per hari cukup. Jangan buru-buru.',
+  'Nyanyikan bacaan seperti lagu.',
+  'Beri hadiah kecil tiap 5 bintang.',
+  'Sholat tepat waktu di depan anak.',
+  'Ulang pelajaran lama juga.',
+  'Cerita nabi sebelum tidur.',
+];
+
+const app=document.getElementById('app');
+const welcome=document.getElementById('welcome');
+
+function startApp(){
+  const n=(document.getElementById('nameInput').value||'Nawyan').trim();
+  state.name=n;state.started=true;save();
+  welcome.style.display='none';
+  app.style.display='block';
+  document.getElementById('parentBtn').style.display='grid';
+  renderPath();
+  updateTopBar();
+}
+
+function updateTopBar(){
+  document.getElementById('heartsCount').textContent=state.hearts;
+  document.getElementById('streakCount').textContent=state.streak;
+  document.getElementById('xpCount').textContent=state.xp;
+}
+
+function isDone(u,l){return state.completed.includes(`${u}-${l}`);}
+function isUnlocked(u,l){
+  if(u===1&&l===1)return true;
+  if(l>1)return isDone(u,l-1);
+  return isDone(u-1,4);
+}
+
+function renderPath(){
+  const c=document.getElementById('pathContainer');
+  c.innerHTML=UNITS.map(u=>`
+    <div class="unit-header" style="background:${u.color};box-shadow:0 4px 0 ${u.colorD}">
+      <div><div class="uh-label">UNIT ${u.n}</div><div class="uh-title">${u.title}</div></div>
+      <button class="uh-btn">${u.lessons.filter((_,i)=>isDone(u.n,i+1)).length}/4</button>
+    </div>
+    <div class="path">
+      ${u.lessons.map((l,i)=>{
+        const lNum=i+1;const done=isDone(u.n,lNum);const unlocked=isUnlocked(u.n,lNum);
+        let cls='locked';if(done)cls='done';else if(unlocked)cls='current';
+        const off=(u.n*4+i)%8;
+        return `<div class="node-row" data-offset="${off}"><button class="node ${cls}" ${unlocked?`onclick="openLesson(${u.n},${lNum})"`:''}><div class="ring ${done?'done':''}"></div><div class="fill"><div class="node-icon">${l.ic}</div></div></button></div>`;
+      }).join('')}
+    </div>
+  `).join('');
+  setTimeout(()=>{const cur=document.querySelector('.node.current');if(cur)cur.scrollIntoView({behavior:'smooth',block:'center'});},200);
+}
+
+let currentLesson=null,currentStep=0,lessonHearts=5,lastAnswer=null;
+
+function openLesson(u,l){
+  currentLesson={u,l,unit:UNITS[u-1],lessonIdx:l-1};
+  currentLesson.steps=stepsFor(currentLesson.unit,currentLesson.lessonIdx);
+  currentStep=0;lessonHearts=state.hearts;
+  document.getElementById('lesson').classList.add('show');
+  state.lastPlayed=`${u}-${l}`;save();
+  renderStep();
+}
+
+function closeLesson(){
+  document.getElementById('lesson').classList.remove('show');
+  currentLesson=null;
+}
+
+function renderStep(){
+  const step=currentLesson.steps[currentStep];
+  const total=currentLesson.steps.length;
+  document.getElementById('progFill').style.width=(currentStep/total*100)+'%';
+  document.getElementById('lessonHearts').textContent=lessonHearts;
+  const content=document.getElementById('stepContent');
+  const bottom=document.getElementById('lessonBottom');
+  lastAnswer=null;
+
+  if(step.type==='tell'){
+    content.innerHTML=`<div class="step-tell"><div class="img-card">${step.img}</div><div style="margin-top:20px;padding:0 10px"><h2>${step.text}</h2></div></div>`;
+    bottom.innerHTML=`<button class="big-btn" onclick="nextStep()">LANJUT</button>`;
+  }
+  else if(step.type==='listen'){
+    const safeSpeak=step.speak.replace(/'/g,"\\'").replace(/"/g,'&quot;');
+    content.innerHTML=`<div style="text-align:center;margin-top:20px"><div style="font-weight:900;color:#666;font-size:14px;letter-spacing:1px">DENGAR & BACA</div></div><div class="listen-card"><div class="ar">${step.ar}</div><div class="tr">${step.tr}</div><div style="font-size:13px;color:#999;margin:6px 0 10px">"${step.arti}"</div></div><button class="play-btn" onclick="playAudio(this,'${safeSpeak}')"><svg style="width:18px;height:18px" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>DENGAR</button>`;
+    bottom.innerHTML=`<button class="big-btn" onclick="nextStep()">SUDAH!</button>`;
+  }
+  else if(step.type==='quiz'){
+    content.innerHTML=`<div style="margin-top:10px;text-align:center"><div style="font-weight:900;color:#666;font-size:14px;letter-spacing:1px">PILIH JAWABAN</div></div><div class="quiz-q">${step.q}</div><div class="quiz-opts">${step.opts.map((o,i)=>`<button class="quiz-opt" onclick="selectOpt(this,${i})">${o.ic}<div>${o.text}</div></button>`).join('')}</div>`;
+    bottom.innerHTML=`<button class="big-btn disabled" id="checkBtn" onclick="checkQuiz()">CEK</button>`;
+  }
+}
+
+function selectOpt(btn,idx){
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  lastAnswer=idx;
+  const cb=document.getElementById('checkBtn');
+  if(cb)cb.classList.remove('disabled');
+}
+
+function checkQuiz(){
+  const step=currentLesson.steps[currentStep];
+  if(lastAnswer===null)return;
+  const chosen=step.opts[lastAnswer];
+  const opts=document.querySelectorAll('.quiz-opt');
+  if(chosen.correct){
+    opts[lastAnswer].classList.add('correct');
+    showFeedback(true);
+    setTimeout(()=>nextStep(),1200);
+  }else{
+    opts[lastAnswer].classList.add('wrong');
+    step.opts.forEach((o,i)=>{if(o.correct)opts[i].classList.add('correct');});
+    lessonHearts--;
+    document.getElementById('lessonHearts').textContent=lessonHearts;
+    showFeedback(false);
+    if(lessonHearts<=0){setTimeout(()=>failLesson(),1500);}
+    else{setTimeout(()=>nextStep(),1800);}
+  }
+}
+
+function showFeedback(ok){
+  document.getElementById('lessonBottom').innerHTML=`<div class="feedback-bar ${ok?'correct':'wrong'}"><div class="feedback-text">${ok?'Hebat!':'Coba lagi ya'}</div></div>`;
+}
+
+function nextStep(){
+  currentStep++;
+  if(currentStep>=currentLesson.steps.length)completeLesson();
+  else renderStep();
+}
+
+function completeLesson(){
+  const {u,l}=currentLesson;
+  const key=`${u}-${l}`;
+  if(!state.completed.includes(key))state.completed.push(key);
+  state.hearts=Math.min(5,lessonHearts+1);
+  state.xp+=10;
+  state.stars+=Math.max(1,lessonHearts);
+  const today=new Date().toDateString();
+  if(state.lastDate!==today){
+    const y=new Date();y.setDate(y.getDate()-1);
+    if(state.lastDate===y.toDateString())state.streak++;else state.streak=1;
+    state.lastDate=today;
+  }
+  save();
+
+  document.getElementById('stepContent').innerHTML=`<div class="victory"><svg class="mascot" viewBox="0 0 200 200"><ellipse cx="100" cy="165" rx="50" ry="20" fill="rgba(0,0,0,.15)"/><rect x="65" y="100" width="70" height="60" rx="20" fill="#FFC800"/><circle cx="100" cy="80" r="42" fill="#FFD4A8"/><path d="M60 75 Q60 45 100 42 Q140 45 140 75 L140 80 Q140 82 138 82 L62 82 Q60 82 60 80 Z" fill="#1B5E20"/><ellipse cx="100" cy="45" rx="30" ry="5" fill="#2E7D32"/><path d="M82 82 Q85 78 88 82" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M112 82 Q115 78 118 82" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="75" cy="95" r="6" fill="#FF9999" opacity=".5"/><circle cx="125" cy="95" r="6" fill="#FF9999" opacity=".5"/><path d="M80 100 Q100 120 120 100" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h1>MASYAALLAH!</h1><p>${state.name} hebat banget!</p><div class="stars-row">${[1,2,3].map(i=>`<div class="star-big ${i<=lessonHearts?'lit':''}" style="animation-delay:${i*0.15}s">${ICONS.star}</div>`).join('')}</div><div class="victory-stats"><div class="victory-stat"><div class="n">+${Math.max(1,lessonHearts)}</div><div class="l">Bintang</div></div><div class="victory-stat"><div class="n">+10</div><div class="l">XP</div></div><div class="victory-stat"><div class="n">${state.streak}</div><div class="l">Hari</div></div></div></div>`;
+  document.getElementById('progFill').style.width='100%';
+  document.getElementById('lessonBottom').innerHTML=`<button class="big-btn yellow" onclick="endLesson()">LANJUT!</button>`;
+  confetti();
+}
+
+function failLesson(){
+  document.getElementById('stepContent').innerHTML=`<div class="victory"><div style="font-size:80px;margin:20px 0">💔</div><h1 style="color:#FF4B4B">Yah, kehabisan nyawa</h1><p>Ayo coba lagi bareng ayah/ibu</p></div>`;
+  document.getElementById('lessonBottom').innerHTML=`<button class="big-btn" onclick="retryLesson()">COBA LAGI</button>`;
+}
+
+function retryLesson(){lessonHearts=5;currentStep=0;renderStep();}
+
+function endLesson(){closeLesson();renderPath();updateTopBar();}
+
+let currentUtterance=null;
+function playAudio(btn,text){
+  if(!('speechSynthesis' in window)){alert('Audio tidak didukung. Orang tua bisa bacakan!');return;}
+  if(speechSynthesis.speaking){speechSynthesis.cancel();document.querySelectorAll('.play-btn').forEach(b=>b.classList.remove('playing'));return;}
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='id-ID';u.rate=0.75;u.pitch=1.1;
+  const voices=speechSynthesis.getVoices();
+  const ar=voices.find(v=>v.lang.startsWith('ar'));
+  const id=voices.find(v=>v.lang.startsWith('id'));
+  if(ar)u.voice=ar;else if(id)u.voice=id;
+  u.onstart=()=>btn.classList.add('playing');
+  u.onend=()=>btn.classList.remove('playing');
+  u.onerror=()=>btn.classList.remove('playing');
+  currentUtterance=u;
+  speechSynthesis.speak(u);
+}
+
+function confetti(){
+  const colors=['#FFC800','#58CC02','#1CB0F6','#FF4B4B','#CE82FF','#FF86D5'];
+  for(let i=0;i<60;i++){
+    const c=document.createElement('div');c.className='confetti';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.left=(Math.random()*100)+'vw';
+    c.style.width=(6+Math.random()*10)+'px';
+    c.style.height=(8+Math.random()*14)+'px';
+    c.style.borderRadius=Math.random()>.5?'50%':'2px';
+    c.style.animationDelay=(Math.random()*.8)+'s';
+    c.style.animationDuration=(2+Math.random()*2)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4500);
+  }
+}
+
+function toggleParent(){
+  const show=document.getElementById('parentSheet').classList.toggle('show');
+  document.getElementById('overlay').classList.toggle('show',show);
+  if(show){
+    document.getElementById('pSt1').textContent=state.completed.length;
+    document.getElementById('pSt2').textContent=state.stars;
+    document.getElementById('pSt3').textContent=Math.round((state.completed.length/48)*100)+'%';
+    document.getElementById('pSt4').textContent=state.streak;
+    document.getElementById('tipText').textContent=TIPS[new Date().getDate()%TIPS.length];
+    let cur='Semua sudah selesai!';
+    for(const u of UNITS){
+      for(let i=0;i<u.lessons.length;i++){
+        if(!isDone(u.n,i+1)&&isUnlocked(u.n,i+1)){cur=`Unit ${u.n} — ${u.lessons[i].t}`;break;}
+      }
+      if(cur!=='Semua sudah selesai!')break;
+    }
+    document.getElementById('currentLesson').textContent=cur;
+  }
+}
+
+function resetProgress(){
+  if(!confirm('Reset semua progress?'))return;
+  if(!confirm('Beneran yakin?'))return;
+  const n=state.name;state=defaultState();state.name=n;state.started=true;save();
+  toggleParent();renderPath();updateTopBar();
+}
+
+window.startApp=startApp;window.openLesson=openLesson;window.closeLesson=closeLesson;
+window.nextStep=nextStep;window.selectOpt=selectOpt;window.checkQuiz=checkQuiz;
+window.playAudio=playAudio;window.endLesson=endLesson;window.retryLesson=retryLesson;
+window.toggleParent=toggleParent;window.resetProgress=resetProgress;
+
+function init(){
+  if(state.started){
+    welcome.style.display='none';
+    app.style.display='block';
+    document.getElementById('parentBtn').style.display='grid';
+    document.getElementById('nameInput').value=state.name;
+    renderPath();updateTopBar();
+  }
+  if('speechSynthesis' in window){
+    speechSynthesis.getVoices();
+    speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
+  }
+}
+
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+else init();
+</script>
+</body>
+</html>
