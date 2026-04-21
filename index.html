@@ -4,573 +4,1347 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#58CC02" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>Sholat Yuk, Nawyan!</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Amiri&display=swap" rel="stylesheet">
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-  :root{
-    --green:#58CC02; --green-d:#4CAF00; --green-dd:#2E7D00;
-    --yellow:#FFC800; --yellow-d:#E8A600;
-    --red:#FF4B4B; --blue:#1CB0F6; --purple:#CE82FF;
-    --pink:#FF86D5; --orange:#FF9600;
-    --grey-1:#F7F7F7; --grey-2:#E5E5E5; --grey-3:#AFAFAF;
-    --dark:#3C3C3C; --darker:#1B1B1B;
-  }
-  html,body{height:100%;overflow-x:hidden;background:#F5FAFF;font-family:'Nunito',system-ui,-apple-system,sans-serif;color:var(--dark);font-weight:700}
-  .arabic{font-family:'Amiri',serif;font-weight:400;direction:rtl}
-  button{font-family:inherit;cursor:pointer;border:0;background:none}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+:root{
+  --green:#58CC02;--green-d:#4CAF00;--green-dd:#2E7D00;
+  --yellow:#FFC800;--yellow-d:#E8A600;
+  --red:#FF4B4B;--blue:#1CB0F6;--purple:#CE82FF;
+  --pink:#FF86D5;--orange:#FF9600;--teal:#17C3B2;
+  --grey-1:#F7F7F7;--grey-2:#E5E5E5;--grey-3:#AFAFAF;
+  --dark:#3C3C3C;--darker:#1B1B1B;
+  --y1:#58CC02;--y2:#FF9600;--y3:#CE82FF;
+  --love:#E91E63;
+}
+html,body{height:100%;overflow-x:hidden;background:#F5FAFF;font-family:'Nunito',system-ui,-apple-system,sans-serif;color:var(--dark);font-weight:700}
+button{font-family:inherit;cursor:pointer;border:0;background:none}
+.arabic{font-family:'Amiri',serif;font-weight:400;direction:rtl}
 
-  .app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:20px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:40px}
 
-  .topbar{
-    position:sticky;top:0;z-index:40;background:#fff;padding:12px 16px;
-    display:flex;justify-content:space-between;align-items:center;
-    box-shadow:0 2px 6px rgba(0,0,0,.05);
-  }
-  .stat{display:flex;align-items:center;gap:4px;font-weight:800;font-size:16px}
-  .stat-ic{width:24px;height:24px;display:inline-block}
-  .stat.hearts{color:var(--red)}
-  .stat.streak{color:var(--orange)}
-  .stat.xp{color:var(--yellow-d)}
+/* TOP BAR */
+.topbar{position:sticky;top:0;z-index:40;background:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.mascot-top{width:38px;height:38px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex-shrink:0}
+.mascot-top svg{width:32px;height:32px}
+.stats-top{display:flex;gap:10px;flex:1;justify-content:flex-end}
+.stat{display:flex;align-items:center;gap:3px;font-weight:800;font-size:14px;padding:3px 6px;border-radius:10px;background:#F7F7F7}
+.stat-ic{width:18px;height:18px}
+.stat.hearts{color:var(--red)}
+.stat.streak{color:var(--orange)}
+.stat.xp{color:var(--yellow-d)}
 
-  .mascot{display:inline-block;width:120px;height:120px}
-  .mascot-big{width:180px;height:180px}
+/* MODE TABS */
+.mode-tabs{display:flex;padding:8px 12px;gap:6px;background:#fff;border-bottom:2px solid var(--grey-2)}
+.mode-tab{flex:1;padding:10px;border-radius:12px;background:transparent;color:var(--grey-3);font-weight:900;font-size:13px;cursor:pointer}
+.mode-tab.active{background:var(--green);color:#fff;box-shadow:0 3px 0 var(--green-d)}
 
-  .unit-header{
-    margin:16px 16px 8px;padding:18px 20px;border-radius:20px;
-    background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d);
-    display:flex;justify-content:space-between;align-items:center;
-  }
-  .unit-header .uh-label{font-size:11px;letter-spacing:1px;opacity:.8;font-weight:700}
-  .unit-header .uh-title{font-size:18px;font-weight:900;margin-top:2px}
-  .unit-header .uh-btn{
-    background:rgba(255,255,255,.2);color:#fff;border:2px solid rgba(255,255,255,.3);
-    padding:6px 10px;border-radius:10px;font-weight:800;font-size:12px;
-  }
+/* YEAR BANNER */
+.year-banner{margin:16px 12px 8px;padding:20px;border-radius:20px;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.15);position:relative;overflow:hidden;text-align:center}
+.year-banner .y-label{font-size:11px;letter-spacing:2px;opacity:.9;font-weight:800}
+.year-banner .y-title{font-size:22px;font-weight:900;margin-top:4px}
+.year-banner .y-sub{font-size:12px;opacity:.9;margin-top:4px;font-weight:700}
+.year-banner.locked{background:#9E9E9E;box-shadow:0 4px 0 #616161;opacity:.6}
 
-  .path{padding:20px 0 40px;position:relative}
-  .node-row{display:flex;justify-content:center;margin-bottom:18px;position:relative}
-  .node-row[data-offset="1"]{transform:translateX(70px)}
-  .node-row[data-offset="2"]{transform:translateX(100px)}
-  .node-row[data-offset="3"]{transform:translateX(70px)}
-  .node-row[data-offset="4"]{transform:translateX(0)}
-  .node-row[data-offset="5"]{transform:translateX(-70px)}
-  .node-row[data-offset="6"]{transform:translateX(-100px)}
-  .node-row[data-offset="7"]{transform:translateX(-70px)}
+/* PHASE LABEL */
+.phase-label{margin:12px 20px 4px;padding:8px 14px;background:#fff;border:2px solid var(--grey-2);border-radius:100px;font-size:11px;font-weight:800;color:var(--grey-3);text-align:center;letter-spacing:1px}
 
-  .node{
-    width:74px;height:74px;border-radius:50%;
-    display:grid;place-items:center;position:relative;cursor:pointer;
-    transition:transform .15s;
-  }
-  .node:active{transform:scale(.94)}
-  .node .ring{
-    position:absolute;inset:0;border-radius:50%;
-    border:4px solid var(--grey-2);
-  }
-  .node .ring.done{border-color:var(--yellow)}
-  .node .fill{
-    width:66px;height:66px;border-radius:50%;
-    background:var(--grey-2);
-    box-shadow:0 6px 0 var(--grey-3);
-    display:grid;place-items:center;
-    transition:transform .15s;
-  }
-  .node.current .fill{background:var(--green);box-shadow:0 6px 0 var(--green-d);animation:bounce 1.5s ease-in-out infinite}
-  .node.done .fill{background:var(--yellow);box-shadow:0 6px 0 var(--yellow-d)}
-  .node.locked .fill{background:var(--grey-2);box-shadow:0 6px 0 var(--grey-3)}
-  .node.current::after{
-    content:'MULAI';position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);
-    background:#fff;color:var(--green);padding:4px 10px;border-radius:10px;
-    border:2px solid var(--grey-2);border-bottom:4px solid var(--grey-2);
-    font-size:10px;font-weight:900;letter-spacing:1px;white-space:nowrap;
-    animation:bounce 1.5s ease-in-out infinite;
-  }
-  .node-icon{font-size:28px;color:#fff;line-height:1}
-  .node-icon svg{width:32px;height:32px}
+/* UNIT HEADER */
+.unit-header{margin:12px 16px 6px;padding:14px 18px;border-radius:16px;background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d);display:flex;justify-content:space-between;align-items:center}
+.unit-header .uh-label{font-size:10px;letter-spacing:1px;opacity:.8;font-weight:700}
+.unit-header .uh-title{font-size:16px;font-weight:900;margin-top:2px}
+.unit-header .uh-count{background:rgba(255,255,255,.2);padding:4px 10px;border-radius:10px;font-weight:800;font-size:12px}
 
-  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* PATH */
+.path{padding:10px 0 20px;position:relative}
+.node-row{display:flex;justify-content:center;margin-bottom:14px;position:relative}
+.node-row[data-off="0"]{transform:translateX(0)}
+.node-row[data-off="1"]{transform:translateX(50px)}
+.node-row[data-off="2"]{transform:translateX(0)}
+.node-row[data-off="3"]{transform:translateX(-50px)}
+.node{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;position:relative;cursor:pointer;transition:transform .15s}
+.node:active{transform:scale(.94)}
+.node .ring{position:absolute;inset:0;border-radius:50%;border:4px solid var(--grey-2)}
+.node .ring.done{border-color:var(--yellow)}
+.node .fill{width:58px;height:58px;border-radius:50%;background:var(--grey-2);box-shadow:0 5px 0 var(--grey-3);display:grid;place-items:center}
+.node.current .fill{background:var(--green);box-shadow:0 5px 0 var(--green-d);animation:bounce 1.5s ease-in-out infinite}
+.node.done .fill{background:var(--yellow);box-shadow:0 5px 0 var(--yellow-d)}
+.node.current::after{content:'MULAI';position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);background:#fff;color:var(--green);padding:3px 8px;border-radius:8px;border:2px solid var(--grey-2);border-bottom:3px solid var(--grey-2);font-size:9px;font-weight:900;letter-spacing:1px;white-space:nowrap;animation:bounce 1.5s ease-in-out infinite}
+.node-icon{width:40px;height:40px;display:grid;place-items:center}
+.node-icon svg{width:40px;height:40px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 
-  .lesson{position:fixed;inset:0;background:#fff;z-index:100;display:none;flex-direction:column}
-  .lesson.show{display:flex}
-  .lesson-top{padding:12px 16px;display:flex;align-items:center;gap:10px}
-  .lesson-close{background:none;border:0;color:var(--grey-3);font-size:28px;font-weight:700;width:30px;height:30px;cursor:pointer;line-height:1}
-  .progress-bar{flex:1;height:14px;background:var(--grey-2);border-radius:100px;overflow:hidden;position:relative}
-  .progress-bar .fill{height:100%;background:var(--green);border-radius:100px;transition:width .4s;position:relative}
-  .progress-bar .fill::after{content:'';position:absolute;top:2px;left:4px;right:20%;height:4px;background:rgba(255,255,255,.5);border-radius:100px}
-  .hearts-count{color:var(--red);font-weight:900;font-size:18px;display:flex;align-items:center;gap:4px}
+/* ===== HARI INI / CEKLIS ===== */
+.today-hero{margin:16px 12px;padding:18px;background:linear-gradient(135deg,#58CC02,#4CAF00);color:#fff;border-radius:20px;text-align:center;box-shadow:0 4px 0 var(--green-dd)}
+.today-hero h2{font-size:18px;font-weight:900;margin-bottom:4px}
+.today-hero p{font-size:13px;opacity:.95}
+.today-hero .date{font-size:11px;opacity:.85;margin-top:4px}
 
-  .lesson-content{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
-  .lesson-bottom{padding:16px;background:#fff;border-top:2px solid var(--grey-2)}
+.checklist-card{margin:12px;padding:16px;background:#fff;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.checklist-card h3{font-size:14px;font-weight:900;color:var(--dark);margin-bottom:10px;letter-spacing:1px;text-transform:uppercase}
+.prayer-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px}
+.prayer-box{padding:10px 4px;border-radius:12px;background:var(--grey-1);border:2px solid transparent;border-bottom:3px solid var(--grey-2);cursor:pointer;text-align:center;transition:all .1s}
+.prayer-box:active{transform:translateY(1px);border-bottom-width:2px}
+.prayer-box.done{background:#D7FFB8;border-color:var(--green);border-bottom-color:var(--green-d)}
+.prayer-box .pn{font-size:11px;font-weight:900;color:var(--dark)}
+.prayer-box .pc{font-size:20px;margin-top:2px;color:var(--grey-3)}
+.prayer-box.done .pc{color:var(--green-dd)}
+.extra-check{display:flex;gap:8px;margin-top:8px}
+.extra-btn{flex:1;padding:12px;background:var(--grey-1);border-radius:12px;border:2px solid transparent;border-bottom:3px solid var(--grey-2);cursor:pointer;text-align:center;font-weight:900;font-size:12px;color:var(--dark)}
+.extra-btn:active{transform:translateY(1px);border-bottom-width:2px}
+.extra-btn.done{background:#FFF4B3;border-color:var(--yellow);border-bottom-color:var(--yellow-d);color:var(--yellow-d)}
 
-  .big-btn{
-    width:100%;background:var(--green);color:#fff;font-weight:900;font-size:16px;
-    padding:16px;border-radius:16px;letter-spacing:1px;text-transform:uppercase;
-    box-shadow:0 4px 0 var(--green-d);transition:all .1s;cursor:pointer;
-  }
-  .big-btn:active{box-shadow:0 2px 0 var(--green-d);transform:translateY(2px)}
-  .big-btn.disabled{background:var(--grey-2);color:var(--grey-3);box-shadow:0 4px 0 var(--grey-3);cursor:not-allowed;pointer-events:none}
-  .big-btn.yellow{background:var(--yellow);box-shadow:0 4px 0 var(--yellow-d);color:#7D5300}
+.weekly-view{margin:12px;padding:16px;background:#fff;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.weekly-view h3{font-size:14px;font-weight:900;margin-bottom:12px;letter-spacing:1px;text-transform:uppercase;color:var(--dark)}
+.week-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.day-cell{padding:6px 2px;border-radius:8px;font-size:10px;font-weight:800}
+.day-cell.today{background:var(--green);color:#fff}
+.day-cell .dn{font-size:9px;opacity:.7}
+.day-cell .dd{font-size:16px;font-weight:900;margin:3px 0}
+.day-cell .dp{font-size:9px}
+.day-cell.full{background:#D7FFB8;color:var(--green-dd)}
+.day-cell.partial{background:#FFF4B3;color:var(--yellow-d)}
+.day-cell.miss{background:var(--grey-1);color:var(--grey-3)}
+.weekly-summary{margin-top:10px;padding:10px;background:var(--grey-1);border-radius:12px;text-align:center;font-weight:800;color:var(--dark);font-size:13px}
+.weekly-summary b{color:var(--green-dd)}
 
-  .step-tell{text-align:center;width:100%}
-  .step-tell .mascot{margin:20px auto;animation:float 3s ease-in-out infinite}
-  .step-tell h2{font-size:22px;font-weight:900;line-height:1.3;color:var(--darker);margin-bottom:10px;padding:0 10px}
+.relax-banner{margin:12px;padding:14px;background:#FFF4B3;border:2px solid var(--yellow);border-radius:14px;text-align:center;color:var(--yellow-d);font-weight:800;font-size:13px}
 
-  .img-card{
-    width:100%;max-width:320px;aspect-ratio:1;
-    background:linear-gradient(135deg,#E8F5E9,#C8E6C9);
-    border-radius:24px;margin:16px auto;display:grid;place-items:center;
-    box-shadow:0 4px 0 rgba(0,0,0,.08);overflow:hidden;
-  }
-  .img-card svg{width:80%;height:80%}
+.age-note{margin:12px 12px 0;padding:10px 14px;background:#E3F2FD;border:2px solid #1CB0F6;border-radius:12px;color:#0D47A1;font-weight:700;font-size:12px;display:flex;align-items:center;gap:8px;line-height:1.4}
+.age-note .note-ic{font-size:18px;flex-shrink:0}
 
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.toast-popup{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(120px);background:#333;color:#fff;padding:14px 22px;border-radius:100px;font-weight:800;font-size:14px;z-index:400;box-shadow:0 8px 24px rgba(0,0,0,.3);display:flex;align-items:center;gap:8px;transition:transform .3s;pointer-events:none;max-width:340px;text-align:center}
+.toast-popup.show{transform:translateX(-50%) translateY(0)}
+.toast-popup .t-ic{font-size:20px}
 
-  .quiz-q{font-size:22px;font-weight:900;text-align:center;margin:10px 20px 20px;line-height:1.3}
-  .quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:340px;padding:0 10px}
-  .quiz-opt{
-    background:#fff;border:2px solid var(--grey-2);border-bottom:4px solid var(--grey-2);
-    padding:20px 12px;border-radius:16px;font-weight:800;font-size:15px;color:var(--dark);
-    cursor:pointer;transition:all .1s;display:flex;flex-direction:column;align-items:center;gap:6px;
-    min-height:120px;text-align:center;
-  }
-  .quiz-opt svg{width:50px;height:50px}
-  .quiz-opt:active{transform:translateY(1px);border-bottom-width:3px}
-  .quiz-opt.selected{background:#DDF4FF;border-color:var(--blue);border-bottom-color:var(--blue);color:var(--blue)}
-  .quiz-opt.correct{background:#D7FFB8;border-color:var(--green);border-bottom-color:var(--green-d);color:var(--green-dd)}
-  .quiz-opt.wrong{background:#FFDFE0;border-color:var(--red);border-bottom-color:#CC3333;color:var(--red)}
+/* ===== LESSON PLAYER ===== */
+.lesson{position:fixed;inset:0;background:#fff;z-index:100;display:none;flex-direction:column}
+.lesson.show{display:flex}
+.lesson-top{padding:12px 16px;display:flex;align-items:center;gap:10px}
+.lesson-close{color:var(--grey-3);font-size:28px;font-weight:700;width:30px;height:30px;line-height:1}
+.progress-bar{flex:1;height:14px;background:var(--grey-2);border-radius:100px;overflow:hidden}
+.progress-bar .fill{height:100%;background:var(--green);border-radius:100px;transition:width .4s;position:relative}
+.progress-bar .fill::after{content:'';position:absolute;top:2px;left:4px;right:20%;height:4px;background:rgba(255,255,255,.5);border-radius:100px}
+.hearts-count{color:var(--red);font-weight:900;font-size:16px;display:flex;align-items:center;gap:3px}
+.lesson-content{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;align-items:center}
+.lesson-bottom{padding:14px;background:#fff;border-top:2px solid var(--grey-2)}
 
-  .listen-card{
-    width:100%;max-width:340px;background:#fff;border:2px solid var(--grey-2);
-    border-radius:20px;padding:24px;margin:20px 10px;text-align:center;
-  }
-  .listen-card .ar{font-size:28px;color:var(--green-dd);line-height:2;margin-bottom:10px;font-family:'Amiri',serif;font-weight:400;direction:rtl}
-  .listen-card .tr{font-size:16px;color:#555;font-style:italic;line-height:1.5;margin-bottom:8px;font-weight:700}
-  .play-btn{
-    background:var(--blue);color:#fff;padding:14px 20px;border-radius:100px;
-    font-weight:900;font-size:15px;display:inline-flex;align-items:center;gap:8px;
-    box-shadow:0 4px 0 #1589C4;margin:10px 4px;cursor:pointer;
-  }
-  .play-btn:active{box-shadow:0 2px 0 #1589C4;transform:translateY(2px)}
-  .play-btn.playing{background:var(--orange);box-shadow:0 4px 0 #D47C00}
+.big-btn{width:100%;background:var(--green);color:#fff;font-weight:900;font-size:16px;padding:16px;border-radius:16px;letter-spacing:1px;text-transform:uppercase;box-shadow:0 4px 0 var(--green-d);cursor:pointer}
+.big-btn:active{box-shadow:0 2px 0 var(--green-d);transform:translateY(2px)}
+.big-btn.disabled{background:var(--grey-2);color:var(--grey-3);box-shadow:0 4px 0 var(--grey-3);pointer-events:none}
+.big-btn.yellow{background:var(--yellow);box-shadow:0 4px 0 var(--yellow-d);color:#7D5300}
+.big-btn.love{background:var(--love);box-shadow:0 4px 0 #AD1457}
 
-  .feedback-bar{padding:14px 16px;background:#F7F7F7;display:flex;justify-content:space-between;align-items:center}
-  .feedback-bar.correct{background:#D7FFB8}
-  .feedback-bar.wrong{background:#FFDFE0}
-  .feedback-text{font-weight:900;font-size:16px}
-  .feedback-bar.correct .feedback-text{color:var(--green-dd)}
-  .feedback-bar.wrong .feedback-text{color:var(--red)}
+.step-tell{text-align:center;width:100%}
+.mascot-illus{width:100px;height:100px;margin:10px auto;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.step-tell h2{font-size:22px;font-weight:900;line-height:1.35;color:var(--darker);margin-bottom:10px;padding:0 10px}
+.img-card{width:100%;max-width:280px;aspect-ratio:1;background:linear-gradient(135deg,#E8F5E9,#C8E6C9);border-radius:24px;margin:14px auto;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.08);overflow:hidden}
+.img-card svg{width:75%;height:75%}
+.img-card.pink{background:linear-gradient(135deg,#FCE4EC,#F8BBD9)}
+.img-card.blue{background:linear-gradient(135deg,#E1F5FE,#B3E5FC)}
+.img-card.yellow{background:linear-gradient(135deg,#FFF8E1,#FFE082)}
+.img-card.purple{background:linear-gradient(135deg,#F3E5F5,#E1BEE7)}
 
-  .victory{text-align:center;padding:40px 20px}
-  .victory h1{font-size:28px;font-weight:900;color:var(--green-dd);margin:20px 0 8px}
-  .victory p{color:var(--grey-3);font-size:16px}
-  .victory-stats{display:flex;justify-content:center;gap:12px;margin:24px 0}
-  .victory-stat{flex:1;max-width:100px;background:#FFF8E1;border:2px solid var(--yellow);border-bottom:4px solid var(--yellow-d);border-radius:16px;padding:14px 6px}
-  .victory-stat .n{font-size:24px;font-weight:900;color:var(--yellow-d)}
-  .victory-stat .l{font-size:11px;color:var(--grey-3);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+.quiz-q{font-size:22px;font-weight:900;text-align:center;margin:10px 16px 18px;line-height:1.3}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:340px;padding:0 8px}
+.quiz-opt{background:#fff;border:2px solid var(--grey-2);border-bottom:4px solid var(--grey-2);padding:18px 10px;border-radius:16px;font-weight:800;font-size:14px;color:var(--dark);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:110px;text-align:center}
+.quiz-opt svg{width:46px;height:46px}
+.quiz-opt:active{transform:translateY(1px);border-bottom-width:3px}
+.quiz-opt.selected{background:#DDF4FF;border-color:var(--blue);border-bottom-color:var(--blue);color:var(--blue)}
+.quiz-opt.correct{background:#D7FFB8;border-color:var(--green);border-bottom-color:var(--green-d);color:var(--green-dd)}
+.quiz-opt.wrong{background:#FFDFE0;border-color:var(--red);border-bottom-color:#CC3333;color:var(--red)}
 
-  .confetti{position:fixed;width:10px;height:14px;top:-20px;z-index:999;animation:fall 3s linear forwards;pointer-events:none}
-  @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.listen-card{width:100%;max-width:340px;background:#fff;border:2px solid var(--grey-2);border-radius:20px;padding:20px;margin:14px 10px;text-align:center}
+.listen-card .ar{font-size:28px;color:var(--green-dd);line-height:2;margin-bottom:10px;font-family:'Amiri',serif;font-weight:400;direction:rtl}
+.listen-card .tr{font-size:15px;color:#555;font-style:italic;line-height:1.5;margin-bottom:6px;font-weight:700}
+.play-btn{background:var(--blue);color:#fff;padding:12px 18px;border-radius:100px;font-weight:900;font-size:14px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 0 #1589C4;cursor:pointer}
+.play-btn:active{box-shadow:0 2px 0 #1589C4;transform:translateY(2px)}
+.play-btn.playing{background:var(--orange);box-shadow:0 4px 0 #D47C00}
 
-  .stars-row{display:flex;justify-content:center;gap:10px;margin:20px 0}
-  .star-big{width:56px;height:56px;opacity:.3;transition:all .4s}
-  .star-big.lit{opacity:1;animation:pop .5s ease-out}
-  @keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+.feedback-bar{padding:14px 16px;background:#F7F7F7;display:flex;justify-content:space-between;align-items:center}
+.feedback-bar.correct{background:#D7FFB8}
+.feedback-bar.wrong{background:#FFDFE0}
+.feedback-text{font-weight:900;font-size:16px}
+.feedback-bar.correct .feedback-text{color:var(--green-dd)}
+.feedback-bar.wrong .feedback-text{color:var(--red)}
 
-  .parent-btn{position:fixed;bottom:20px;right:20px;z-index:30;width:52px;height:52px;background:#fff;border-radius:50%;box-shadow:0 4px 12px rgba(0,0,0,.15);display:grid;place-items:center;cursor:pointer}
-  .parent-btn svg{width:28px;height:28px;fill:var(--grey-3)}
+.victory{text-align:center;padding:30px 16px}
+.victory h1{font-size:26px;font-weight:900;color:var(--green-dd);margin:16px 0 6px}
+.victory p{color:var(--grey-3);font-size:15px}
+.stars-row{display:flex;justify-content:center;gap:10px;margin:16px 0}
+.star-big{width:50px;height:50px;opacity:.3;transition:all .4s}
+.star-big.lit{opacity:1;animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+.victory-stats{display:flex;justify-content:center;gap:10px;margin:18px 0}
+.victory-stat{flex:1;max-width:90px;background:#FFF8E1;border:2px solid var(--yellow);border-bottom:4px solid var(--yellow-d);border-radius:14px;padding:12px 4px}
+.victory-stat .n{font-size:20px;font-weight:900;color:var(--yellow-d)}
+.victory-stat .l{font-size:10px;color:var(--grey-3);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
 
-  .sheet{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.15);padding:20px;z-index:200;max-height:80vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s}
-  .sheet.show{transform:translateY(0)}
-  .sheet-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-  .sheet-hdr h3{font-size:18px;font-weight:900}
-  .sheet-close{font-size:24px;color:var(--grey-3);cursor:pointer;line-height:1;padding:0;width:30px;height:30px}
-  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .stat-box{background:#F7F7F7;border-radius:12px;padding:14px;text-align:center}
-  .stat-box .n{font-size:26px;font-weight:900;color:var(--green-dd)}
-  .stat-box .l{font-size:11px;color:var(--grey-3);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
-  .tip{background:#E8F5E9;border-left:4px solid var(--green);border-radius:8px;padding:12px;margin-top:10px;font-size:13px;line-height:1.4;color:#2E4E2F;font-weight:600}
-  .tip b{color:var(--green-dd)}
-  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:150;display:none}
-  .overlay.show{display:block}
+.confetti{position:fixed;width:10px;height:14px;top:-20px;z-index:999;animation:fall 3s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
 
-  .welcome{position:fixed;inset:0;background:linear-gradient(180deg,#58CC02 0%,#4CAF00 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:500;padding:30px;text-align:center}
-  .welcome h1{font-size:32px;font-weight:900;margin:20px 0 8px}
-  .welcome p{font-size:16px;opacity:.95;margin-bottom:20px}
-  .welcome .big-btn{background:#fff;color:var(--green-dd);box-shadow:0 4px 0 rgba(0,0,0,.15);max-width:260px}
-  .name-input{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);color:#fff;padding:14px;border-radius:14px;font-family:inherit;font-size:18px;font-weight:800;width:100%;max-width:260px;margin:10px 0;text-align:center}
-  .name-input::placeholder{color:rgba(255,255,255,.6)}
-  .name-input:focus{outline:none;border-color:#fff}
+/* PARENT FAB */
+.parent-btn{position:fixed;bottom:18px;right:18px;z-index:30;width:50px;height:50px;background:#fff;border-radius:50%;box-shadow:0 4px 12px rgba(0,0,0,.15);display:grid;place-items:center;cursor:pointer}
+.parent-btn svg{width:26px;height:26px;fill:var(--grey-3)}
+
+/* SHEET */
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.15);padding:18px;z-index:200;max-height:80vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s}
+.sheet.show{transform:translateY(0)}
+.sheet-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sheet-hdr h3{font-size:18px;font-weight:900}
+.sheet-close{font-size:24px;color:var(--grey-3);width:30px;height:30px;line-height:1}
+.year-stat{margin:8px 0;padding:14px;border-radius:14px;background:#F7F7F7;display:flex;justify-content:space-between;align-items:center}
+.year-stat .ys-info{flex:1}
+.year-stat .ys-title{font-weight:900;font-size:14px;color:var(--dark)}
+.year-stat .ys-sub{font-size:11px;color:var(--grey-3);margin-top:2px}
+.year-stat .ys-bar{width:60px;height:8px;background:var(--grey-2);border-radius:100px;overflow:hidden}
+.year-stat .ys-bar .fill{height:100%;border-radius:100px}
+.year-stat .ys-pct{font-weight:900;font-size:14px;margin-left:8px}
+.tip{background:#E8F5E9;border-left:4px solid var(--green);border-radius:8px;padding:10px;margin-top:8px;font-size:12px;line-height:1.4;color:#2E4E2F;font-weight:600}
+.tip b{color:var(--green-dd)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:150;display:none}
+.overlay.show{display:block}
+
+/* WELCOME */
+.welcome{position:fixed;inset:0;background:linear-gradient(180deg,#58CC02 0%,#4CAF00 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:500;padding:24px;text-align:center}
+.welcome-mascot{width:160px;height:160px}
+.welcome h1{font-size:30px;font-weight:900;margin:16px 0 6px}
+.welcome p{font-size:15px;opacity:.95;margin-bottom:18px;line-height:1.4}
+.welcome .big-btn{background:#fff;color:var(--green-dd);box-shadow:0 4px 0 rgba(0,0,0,.15);max-width:260px}
+.name-input{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);color:#fff;padding:14px;border-radius:14px;font-family:inherit;font-size:18px;font-weight:800;width:100%;max-width:260px;margin:8px 0;text-align:center}
+.name-input::placeholder{color:rgba(255,255,255,.6)}
+.name-input:focus{outline:none;border-color:#fff}
 </style>
 </head>
 <body>
 
+<!-- WELCOME -->
 <div class="welcome" id="welcome">
-  <svg class="mascot mascot-big" viewBox="0 0 200 200">
-    <ellipse cx="100" cy="165" rx="50" ry="20" fill="rgba(0,0,0,.15)"/>
-    <rect x="65" y="100" width="70" height="60" rx="20" fill="#fff"/>
-    <circle cx="100" cy="80" r="42" fill="#FFD4A8"/>
-    <path d="M60 75 Q60 45 100 42 Q140 45 140 75 L140 80 Q140 82 138 82 L62 82 Q60 82 60 80 Z" fill="#1B5E20"/>
-    <ellipse cx="100" cy="45" rx="30" ry="5" fill="#2E7D32"/>
-    <circle cx="85" cy="82" r="4" fill="#333"/>
-    <circle cx="115" cy="82" r="4" fill="#333"/>
-    <circle cx="86" cy="80" r="1.5" fill="#fff"/>
-    <circle cx="116" cy="80" r="1.5" fill="#fff"/>
-    <circle cx="75" cy="95" r="6" fill="#FF9999" opacity=".5"/>
-    <circle cx="125" cy="95" r="6" fill="#FF9999" opacity=".5"/>
-    <path d="M85 100 Q100 112 115 100" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <circle cx="55" cy="115" r="10" fill="#FFD4A8"/>
-    <circle cx="145" cy="115" r="10" fill="#FFD4A8"/>
-  </svg>
+  <svg class="welcome-mascot" viewBox="0 0 200 200" id="welcomeMascot"></svg>
   <h1>Assalamualaikum!</h1>
-  <p>Yuk belajar sholat bareng aku!</p>
+  <p>Selamat datang di perjalanan<br/><b>3 tahun</b> belajar sholat!<br/>Mari kita mulai bareng-bareng.</p>
   <input class="name-input" id="nameInput" placeholder="Nama kamu..." value="Nawyan" />
   <button class="big-btn" onclick="startApp()">AYO MULAI!</button>
 </div>
 
+<!-- APP -->
 <div class="app" id="app" style="display:none">
   <div class="topbar">
-    <div class="stat hearts"><svg class="stat-ic" viewBox="0 0 24 24" fill="#FF4B4B"><path d="M12 21s-7-4.5-9.3-9.2C1.2 8.8 3 5 7 5c2 0 3.5 1 5 3 1.5-2 3-3 5-3 4 0 5.8 3.8 4.3 6.8C19 16.5 12 21 12 21z"/></svg><span id="heartsCount">5</span></div>
-    <div class="stat streak"><svg class="stat-ic" viewBox="0 0 24 24" fill="#FF9600"><path d="M12 2s-5 6-5 11c0 3.3 2.2 6 5 6s5-2.7 5-6c0-5-5-11-5-11z"/></svg><span id="streakCount">0</span></div>
-    <div class="stat xp"><svg class="stat-ic" viewBox="0 0 24 24" fill="#FFC800" stroke="#E8A600" stroke-width="1"><path d="M12 2l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><span id="xpCount">0</span></div>
+    <div class="mascot-top" id="mascotTop"></div>
+    <div class="stats-top">
+      <div class="stat hearts"><svg class="stat-ic" viewBox="0 0 24 24" fill="#FF4B4B"><path d="M12 21s-7-4.5-9.3-9.2C1.2 8.8 3 5 7 5c2 0 3.5 1 5 3 1.5-2 3-3 5-3 4 0 5.8 3.8 4.3 6.8C19 16.5 12 21 12 21z"/></svg><span id="heartsCount">5</span></div>
+      <div class="stat streak"><svg class="stat-ic" viewBox="0 0 24 24" fill="#FF9600"><path d="M12 2s-5 6-5 11c0 3.3 2.2 6 5 6s5-2.7 5-6c0-5-5-11-5-11z"/></svg><span id="streakCount">0</span></div>
+      <div class="stat xp"><svg class="stat-ic" viewBox="0 0 24 24" fill="#FFC800" stroke="#E8A600" stroke-width="1"><path d="M12 2l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><span id="xpCount">0</span></div>
+    </div>
   </div>
-  <div id="pathContainer"></div>
+
+  <div class="mode-tabs">
+    <button class="mode-tab active" onclick="setMode('path')" id="tabPath">🗺️ PETA BELAJAR</button>
+    <button class="mode-tab" onclick="setMode('today')" id="tabToday">📋 HARI INI</button>
+  </div>
+
+  <div class="age-note"><span class="note-ic">💡</span><span>Aplikasi ini cocok untuk anak <b>5-10 tahun</b>. Paling optimal dimulai di <b>usia 7 tahun</b>.</span></div>
+
+  <div id="pathView"></div>
+  <div id="todayView" style="display:none"></div>
 </div>
+
+<div class="toast-popup" id="toast"><span class="t-ic">🔒</span><span id="toastMsg">Selesaikan pelajaran sebelumnya dulu ya!</span></div>
 
 <button class="parent-btn" onclick="toggleParent()" id="parentBtn" style="display:none">
   <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
 </button>
 
+<!-- LESSON PLAYER -->
 <div class="lesson" id="lesson">
   <div class="lesson-top">
     <button class="lesson-close" onclick="closeLesson()">×</button>
     <div class="progress-bar"><div class="fill" id="progFill" style="width:0%"></div></div>
-    <div class="hearts-count"><svg style="width:20px;height:20px" viewBox="0 0 24 24" fill="#FF4B4B"><path d="M12 21s-7-4.5-9.3-9.2C1.2 8.8 3 5 7 5c2 0 3.5 1 5 3 1.5-2 3-3 5-3 4 0 5.8 3.8 4.3 6.8C19 16.5 12 21 12 21z"/></svg><span id="lessonHearts">5</span></div>
+    <div class="hearts-count"><svg style="width:18px;height:18px" viewBox="0 0 24 24" fill="#FF4B4B"><path d="M12 21s-7-4.5-9.3-9.2C1.2 8.8 3 5 7 5c2 0 3.5 1 5 3 1.5-2 3-3 5-3 4 0 5.8 3.8 4.3 6.8C19 16.5 12 21 12 21z"/></svg><span id="lessonHearts">5</span></div>
   </div>
   <div class="lesson-content" id="stepContent"></div>
   <div class="lesson-bottom" id="lessonBottom"></div>
 </div>
 
+<!-- PARENT SHEET -->
 <div class="overlay" id="overlay" onclick="toggleParent()"></div>
 <div class="sheet" id="parentSheet">
   <div class="sheet-hdr">
     <h3>Panduan Orang Tua</h3>
     <button class="sheet-close" onclick="toggleParent()">×</button>
   </div>
-  <div class="stat-grid">
-    <div class="stat-box"><div class="n" id="pSt1">0</div><div class="l">Pelajaran</div></div>
-    <div class="stat-box"><div class="n" id="pSt2">0</div><div class="l">Bintang</div></div>
-    <div class="stat-box"><div class="n" id="pSt3">0%</div><div class="l">Progress</div></div>
-    <div class="stat-box"><div class="n" id="pSt4">0</div><div class="l">Hari Beruntun</div></div>
-  </div>
-  <div class="tip"><b>💡 Tips:</b> <span id="tipText"></span></div>
-  <div class="tip"><b>📖 Yang sedang dipelajari:</b> <span id="currentLesson"></span></div>
-  <div class="tip"><b>✅ Cara menemani:</b> Duduk di samping anak, baca teks bersama, beri pujian spesifik saat jawab benar — "Wah hebat, Nawyan sudah tahu!"</div>
-  <button class="big-btn" style="background:#AFAFAF;box-shadow:0 4px 0 #777;margin-top:16px" onclick="resetProgress()">RESET PROGRESS</button>
+  <div id="yearProgress"></div>
+  <div class="tip"><b>💡 Tips hari ini:</b> <span id="tipText"></span></div>
+  <div class="tip"><b>📖 Sedang dipelajari:</b> <span id="currentLesson"></span></div>
+  <div class="tip"><b>📆 Minggu ini:</b> <span id="weekStats"></span></div>
+  <div class="tip"><b>✅ Cara menemani:</b> Duduk di samping anak, baca teks bersama, beri pujian spesifik. Cinta > instruksi.</div>
+  <button class="big-btn" style="background:#AFAFAF;box-shadow:0 4px 0 #777;margin-top:14px" onclick="resetProgress()">RESET PROGRESS</button>
 </div>
 
 <script>
-const SAVE_KEY='sholat_duo_v2';
-function loadState(){try{const s=localStorage.getItem(SAVE_KEY);if(s)return{...defaultState(),...JSON.parse(s)};}catch(e){}return defaultState();}
-function defaultState(){return{name:'Nawyan',stars:0,xp:0,hearts:5,streak:0,lastDate:null,completed:[],started:false,lastPlayed:null};}
+/* ====== STATE ====== */
+const SAVE_KEY='sholat_3y_v1';
+function loadState(){try{const s=localStorage.getItem(SAVE_KEY);if(s)return{...def(),...JSON.parse(s)};}catch(e){}return def();}
+function def(){return{name:'Nawyan',stars:0,xp:0,hearts:5,streak:0,lastDate:null,completed:[],started:false,prayers:{},murojaah:{},kebaikan:{}};}
 let state=loadState();
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch(e){}}
 
-const ICONS={
-  allah:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FFC800"/><text x="50" y="68" text-anchor="middle" font-size="48" font-family="Amiri" fill="#B85C00">ﷲ</text></svg>',
-  star:'<svg viewBox="0 0 100 100"><path d="M50 10 L60 40 L92 40 L66 58 L76 90 L50 72 L24 90 L34 58 L8 40 L40 40 Z" fill="#FFC800" stroke="#E8A600" stroke-width="3"/></svg>',
-  heart:'<svg viewBox="0 0 100 100"><path d="M50 85 C 20 65 10 45 10 30 C 10 15 22 10 32 10 C 40 10 48 15 50 25 C 52 15 60 10 68 10 C 78 10 90 15 90 30 C 90 45 80 65 50 85 Z" fill="#FF4B4B"/></svg>',
-  mosque:'<svg viewBox="0 0 100 100"><rect x="20" y="50" width="60" height="40" fill="#4CAF00"/><circle cx="50" cy="45" r="18" fill="#FFC800"/><rect x="46" y="20" width="8" height="25" fill="#FFC800"/><circle cx="50" cy="18" r="5" fill="#FFC800"/><rect x="10" y="55" width="6" height="35" fill="#4CAF00"/><rect x="84" y="55" width="6" height="35" fill="#4CAF00"/></svg>',
-  water:'<svg viewBox="0 0 100 100"><path d="M50 15 C 35 35 25 55 25 68 C 25 82 36 92 50 92 C 64 92 75 82 75 68 C 75 55 65 35 50 15 Z" fill="#1CB0F6"/><ellipse cx="45" cy="50" rx="6" ry="10" fill="#fff" opacity=".4"/></svg>',
-  hand:'<svg viewBox="0 0 100 100"><path d="M35 80 L35 50 C 35 48 37 46 39 46 C 41 46 43 48 43 50 L43 30 C 43 28 45 26 47 26 C 49 26 51 28 51 30 L51 28 C 51 26 53 24 55 24 C 57 24 59 26 59 28 L59 40 C 59 38 61 36 63 36 C 65 36 67 38 67 40 L67 70 C 67 80 60 90 50 90 C 42 90 35 85 35 80 Z" fill="#FFD4A8" stroke="#C9A37A" stroke-width="2"/></svg>',
-  book:'<svg viewBox="0 0 100 100"><rect x="15" y="20" width="70" height="60" rx="4" fill="#4CAF00"/><rect x="48" y="20" width="4" height="60" fill="#2E7D00"/><rect x="22" y="30" width="22" height="2" fill="#fff" opacity=".7"/><rect x="22" y="36" width="18" height="2" fill="#fff" opacity=".7"/><rect x="56" y="30" width="22" height="2" fill="#fff" opacity=".7"/></svg>',
-  flower:'<svg viewBox="0 0 100 100"><circle cx="50" cy="30" r="14" fill="#FF86D5"/><circle cx="30" cy="50" r="14" fill="#FF86D5"/><circle cx="70" cy="50" r="14" fill="#FF86D5"/><circle cx="50" cy="70" r="14" fill="#FF86D5"/><circle cx="50" cy="50" r="12" fill="#FFC800"/><rect x="47" y="70" width="6" height="25" fill="#4CAF00"/></svg>',
-  sun:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="22" fill="#FFC800"/><g stroke="#FFC800" stroke-width="4" stroke-linecap="round"><line x1="50" y1="10" x2="50" y2="22"/><line x1="50" y1="78" x2="50" y2="90"/><line x1="10" y1="50" x2="22" y2="50"/><line x1="78" y1="50" x2="90" y2="50"/><line x1="22" y1="22" x2="30" y2="30"/><line x1="70" y1="70" x2="78" y2="78"/><line x1="78" y1="22" x2="70" y2="30"/><line x1="22" y1="78" x2="30" y2="70"/></g></svg>',
-  moon:'<svg viewBox="0 0 100 100"><path d="M60 15 A 40 40 0 1 0 85 60 A 30 30 0 1 1 60 15 Z" fill="#FFC800"/></svg>',
-  bird:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="55" rx="25" ry="18" fill="#1CB0F6"/><circle cx="65" cy="45" r="12" fill="#1CB0F6"/><polygon points="75,45 88,42 75,48" fill="#FFC800"/><circle cx="68" cy="43" r="2" fill="#333"/></svg>',
-  car:'<svg viewBox="0 0 100 100"><rect x="15" y="45" width="70" height="25" rx="5" fill="#FF4B4B"/><rect x="25" y="30" width="50" height="20" rx="8" fill="#FF4B4B"/><rect x="30" y="35" width="15" height="12" fill="#DDF4FF"/><rect x="55" y="35" width="15" height="12" fill="#DDF4FF"/><circle cx="30" cy="75" r="8" fill="#333"/><circle cx="70" cy="75" r="8" fill="#333"/></svg>',
-  toilet:'<svg viewBox="0 0 100 100"><rect x="30" y="30" width="40" height="25" rx="4" fill="#DDD"/><rect x="28" y="52" width="44" height="8" fill="#BBB"/><rect x="35" y="60" width="30" height="25" rx="4" fill="#DDD"/></svg>',
-  food:'<svg viewBox="0 0 100 100"><circle cx="50" cy="55" r="30" fill="#FFC800"/><circle cx="50" cy="55" r="22" fill="#FF9600"/></svg>',
-  bed:'<svg viewBox="0 0 100 100"><rect x="10" y="55" width="80" height="20" fill="#8B4513"/><rect x="15" y="45" width="25" height="15" rx="5" fill="#F5DEB3"/><rect x="40" y="40" width="45" height="18" rx="4" fill="#CE82FF"/></svg>',
+/* ====== MASCOT SVGs (3 levels) ====== */
+function mascotSVG(level){
+  // level 1: kecil (usia 7), level 2: sedang (usia 8), level 3: besar (usia 9-10)
+  const scale = [1, 1.08, 1.15][level-1] || 1;
+  const pecColor = ['#1B5E20','#0D47A1','#4A148C'][level-1] || '#1B5E20';
+  const pecAccent = ['#2E7D32','#1565C0','#6A1B9A'][level-1] || '#2E7D32';
+  return `<svg viewBox="0 0 200 200" style="width:100%;height:100%">
+    <ellipse cx="100" cy="170" rx="${55*scale}" ry="18" fill="rgba(0,0,0,.12)"/>
+    <rect x="${100-35*scale}" y="100" width="${70*scale}" height="70" rx="18" fill="#FFF"/>
+    <circle cx="100" cy="${85-level*2}" r="${42*scale}" fill="#FFD4A8"/>
+    <path d="M${60-2*scale} 78 Q${60-2*scale} 46 100 44 Q140 46 ${140+2*scale} 78 L${140+2*scale} 85 Q${140+2*scale} 87 138 87 L62 87 Q60 87 60 85 Z" fill="${pecColor}"/>
+    <ellipse cx="100" cy="48" rx="30" ry="5" fill="${pecAccent}"/>
+    <circle cx="85" cy="84" r="4" fill="#333"/>
+    <circle cx="115" cy="84" r="4" fill="#333"/>
+    <circle cx="86" cy="82" r="1.5" fill="#FFF"/>
+    <circle cx="116" cy="82" r="1.5" fill="#FFF"/>
+    <circle cx="75" cy="97" r="6" fill="#FF9999" opacity=".5"/>
+    <circle cx="125" cy="97" r="6" fill="#FF9999" opacity=".5"/>
+    <path d="M85 102 Q100 ${112+level*2} 115 102" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function currentMascotLevel(){
+  // Based on completed units
+  const done = state.completed.length;
+  if(done >= 24) return 3; // tahun 3
+  if(done >= 12) return 2; // tahun 2
+  return 1;
+}
+
+/* ====== ICONS — 3D Professional Style ====== */
+const I={
+  // Kaligrafi Allah dengan efek emas bercahaya
+  allah:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="a_g1" cx="40%" cy="30%" r="75%"><stop offset="0%" stop-color="#FFF8C4"/><stop offset="50%" stop-color="#FFC107"/><stop offset="100%" stop-color="#D68400"/></radialGradient>
+      <radialGradient id="a_sh" cx="30%" cy="25%" r="30%"><stop offset="0%" stop-color="#FFF" stop-opacity=".9"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="50" cy="53" r="42" fill="#A66100" opacity=".25"/>
+    <circle cx="50" cy="50" r="42" fill="url(#a_g1)" stroke="#B8860B" stroke-width="2"/>
+    <ellipse cx="37" cy="30" rx="20" ry="11" fill="url(#a_sh)"/>
+    <text x="50" y="72" text-anchor="middle" font-size="52" font-family="Amiri,serif" fill="#5D2E00" font-weight="bold">ﷲ</text>
+  </svg>`,
+
+  // Bintang emas berkilau dengan depth
+  star:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="st_g1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFE082"/><stop offset="50%" stop-color="#FFC107"/><stop offset="100%" stop-color="#E8A600"/></linearGradient>
+      <radialGradient id="st_sh" cx="40%" cy="30%" r="25%"><stop offset="0%" stop-color="#FFF" stop-opacity=".95"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path d="M50 92 L60 62 L92 60 L66 42 L76 14 L50 30 L24 14 L34 42 L8 60 L40 62 Z" fill="#A56B00" opacity=".25"/>
+    <path d="M50 8 L60 38 L92 40 L66 58 L76 90 L50 72 L24 90 L34 58 L8 40 L40 38 Z" fill="url(#st_g1)" stroke="#B8860B" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M50 18 L56 36 L76 38 L60 48 L50 60 Z" fill="url(#st_sh)"/>
+  </svg>`,
+
+  // Hati merah berkilau dengan highlight
+  heart:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="h_g1" cx="35%" cy="25%" r="80%"><stop offset="0%" stop-color="#FF8A8A"/><stop offset="60%" stop-color="#FF4B4B"/><stop offset="100%" stop-color="#B71C1C"/></radialGradient>
+      <radialGradient id="h_sh" cx="35%" cy="25%" r="25%"><stop offset="0%" stop-color="#FFF" stop-opacity=".85"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path d="M50 90 C 20 70 10 48 10 32 C 10 16 22 10 32 10 C 40 10 48 15 50 25 C 52 15 60 10 68 10 C 78 10 90 16 90 32 C 90 48 80 70 50 90 Z" fill="#7A0000" opacity=".3" transform="translate(2,3)"/>
+    <path d="M50 88 C 20 68 10 46 10 30 C 10 14 22 8 32 8 C 40 8 48 13 50 23 C 52 13 60 8 68 8 C 78 8 90 14 90 30 C 90 46 80 68 50 88 Z" fill="url(#h_g1)" stroke="#8B0000" stroke-width="1.5"/>
+    <ellipse cx="32" cy="30" rx="14" ry="10" fill="url(#h_sh)"/>
+  </svg>`,
+
+  // Masjid dengan kubah emas, dua menara, bintang
+  mosque:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="m_g1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#66BB6A"/><stop offset="100%" stop-color="#2E7D32"/></linearGradient>
+      <linearGradient id="m_g2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFD54F"/><stop offset="100%" stop-color="#F57F17"/></linearGradient>
+      <radialGradient id="m_sh" cx="40%" cy="30%" r="40%"><stop offset="0%" stop-color="#FFF" stop-opacity=".7"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect x="18" y="54" width="64" height="40" rx="3" fill="url(#m_g1)" stroke="#1B5E20" stroke-width="1.5"/>
+    <path d="M32 54 Q50 38 68 54 Z" fill="url(#m_g2)" stroke="#B8860B" stroke-width="1.5"/>
+    <ellipse cx="50" cy="42" rx="22" ry="14" fill="url(#m_g2)" stroke="#B8860B" stroke-width="1.5"/>
+    <ellipse cx="43" cy="36" rx="8" ry="4" fill="url(#m_sh)"/>
+    <rect x="47" y="16" width="6" height="14" fill="#F57F17" stroke="#B8860B" stroke-width="1"/>
+    <path d="M50 10 L53 16 L47 16 Z" fill="#FFC107" stroke="#B8860B" stroke-width="1"/>
+    <path d="M50 14 A 3 3 0 0 1 50 6 A 2 4 0 0 0 50 14 Z" fill="#FFC107" stroke="#B8860B" stroke-width="0.8"/>
+    <rect x="8" y="60" width="7" height="34" fill="url(#m_g1)" stroke="#1B5E20" stroke-width="1"/>
+    <rect x="85" y="60" width="7" height="34" fill="url(#m_g1)" stroke="#1B5E20" stroke-width="1"/>
+    <path d="M11.5 52 L8 60 L15 60 Z" fill="url(#m_g2)" stroke="#B8860B" stroke-width="0.8"/>
+    <path d="M88.5 52 L85 60 L92 60 Z" fill="url(#m_g2)" stroke="#B8860B" stroke-width="0.8"/>
+    <rect x="42" y="70" width="16" height="24" rx="8" fill="#1B5E20"/>
+    <rect x="44" y="72" width="12" height="18" rx="6" fill="#0D3B11"/>
+  </svg>`,
+
+  // Matahari ceria dengan wajah, sinar berlapis
+  sun:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="s_g1" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#FFF9C4"/><stop offset="50%" stop-color="#FFC107"/><stop offset="100%" stop-color="#FF9600"/></radialGradient>
+      <radialGradient id="s_sh" cx="35%" cy="30%" r="25%"><stop offset="0%" stop-color="#FFF" stop-opacity=".9"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g stroke="#F57F17" stroke-width="2" stroke-linecap="round">
+      <line x1="50" y1="6" x2="50" y2="18" stroke="#FFC107" stroke-width="5"/>
+      <line x1="50" y1="82" x2="50" y2="94" stroke="#FFC107" stroke-width="5"/>
+      <line x1="6" y1="50" x2="18" y2="50" stroke="#FFC107" stroke-width="5"/>
+      <line x1="82" y1="50" x2="94" y2="50" stroke="#FFC107" stroke-width="5"/>
+      <line x1="19" y1="19" x2="28" y2="28" stroke="#FFC107" stroke-width="4"/>
+      <line x1="72" y1="72" x2="81" y2="81" stroke="#FFC107" stroke-width="4"/>
+      <line x1="81" y1="19" x2="72" y2="28" stroke="#FFC107" stroke-width="4"/>
+      <line x1="19" y1="81" x2="28" y2="72" stroke="#FFC107" stroke-width="4"/>
+    </g>
+    <circle cx="52" cy="52" r="24" fill="#D68400" opacity=".3"/>
+    <circle cx="50" cy="50" r="24" fill="url(#s_g1)" stroke="#F57F17" stroke-width="1.5"/>
+    <ellipse cx="43" cy="42" rx="9" ry="5" fill="url(#s_sh)"/>
+    <circle cx="42" cy="48" r="2.5" fill="#5D2E00"/>
+    <circle cx="58" cy="48" r="2.5" fill="#5D2E00"/>
+    <path d="M42 58 Q50 64 58 58" stroke="#5D2E00" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="38" cy="56" r="3" fill="#FF8A80" opacity=".5"/>
+    <circle cx="62" cy="56" r="3" fill="#FF8A80" opacity=".5"/>
+  </svg>`,
+
+  // Bulan sabit dengan bintang
+  moon:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="mo_g1" cx="40%" cy="35%" r="75%"><stop offset="0%" stop-color="#FFF9C4"/><stop offset="50%" stop-color="#FFC107"/><stop offset="100%" stop-color="#E68A00"/></radialGradient>
+      <radialGradient id="mo_sh" cx="30%" cy="25%" r="25%"><stop offset="0%" stop-color="#FFF" stop-opacity=".9"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path d="M62 12 A 40 40 0 1 0 86 58 A 30 30 0 1 1 62 12 Z" fill="#A56B00" opacity=".3" transform="translate(2,3)"/>
+    <path d="M60 10 A 40 40 0 1 0 84 56 A 30 30 0 1 1 60 10 Z" fill="url(#mo_g1)" stroke="#B8860B" stroke-width="2"/>
+    <ellipse cx="42" cy="30" rx="10" ry="6" fill="url(#mo_sh)"/>
+    <g fill="#FFF59D" stroke="#B8860B" stroke-width="0.8">
+      <path d="M82 22 L85 28 L90 28 L86 31 L88 36 L82 33 L76 36 L78 31 L74 28 L79 28 Z"/>
+      <circle cx="90" cy="45" r="2" fill="#FFF"/>
+      <circle cx="80" cy="65" r="1.5" fill="#FFF"/>
+    </g>
+  </svg>`,
+
+  // Bunga berwarna-warni dengan daun
+  flower:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="f_p1" cx="30%" cy="30%" r="80%"><stop offset="0%" stop-color="#FFCCE0"/><stop offset="60%" stop-color="#FF86D5"/><stop offset="100%" stop-color="#C2185B"/></radialGradient>
+      <radialGradient id="f_y1" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#FFF59D"/><stop offset="70%" stop-color="#FFC107"/><stop offset="100%" stop-color="#F57F17"/></radialGradient>
+      <linearGradient id="f_l" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#66BB6A"/><stop offset="100%" stop-color="#2E7D32"/></linearGradient>
+    </defs>
+    <rect x="46" y="55" width="8" height="40" fill="url(#f_l)" stroke="#1B5E20" stroke-width="0.8"/>
+    <path d="M54 70 Q 70 65 78 78 Q 66 82 54 78 Z" fill="url(#f_l)" stroke="#1B5E20" stroke-width="0.8"/>
+    <circle cx="50" cy="26" r="14" fill="url(#f_p1)" stroke="#AD1457" stroke-width="1.2"/>
+    <circle cx="28" cy="42" r="14" fill="url(#f_p1)" stroke="#AD1457" stroke-width="1.2"/>
+    <circle cx="72" cy="42" r="14" fill="url(#f_p1)" stroke="#AD1457" stroke-width="1.2"/>
+    <circle cx="34" cy="64" r="14" fill="url(#f_p1)" stroke="#AD1457" stroke-width="1.2"/>
+    <circle cx="66" cy="64" r="14" fill="url(#f_p1)" stroke="#AD1457" stroke-width="1.2"/>
+    <circle cx="50" cy="48" r="13" fill="url(#f_y1)" stroke="#E8A600" stroke-width="1.2"/>
+    <ellipse cx="46" cy="44" rx="4" ry="2.5" fill="#FFF" opacity=".6"/>
+  </svg>`,
+
+  // Burung kartun biru lucu seperti Angry Birds
+  bird:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="b_g1" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#81D4FA"/><stop offset="60%" stop-color="#1CB0F6"/><stop offset="100%" stop-color="#0277BD"/></radialGradient>
+      <radialGradient id="b_sh" cx="30%" cy="25%" r="25%"><stop offset="0%" stop-color="#FFF" stop-opacity=".85"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient>
+      <linearGradient id="b_bk" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFB300"/><stop offset="100%" stop-color="#F57F17"/></linearGradient>
+    </defs>
+    <ellipse cx="52" cy="64" rx="34" ry="24" fill="#01579B" opacity=".3" transform="translate(2,3)"/>
+    <ellipse cx="50" cy="60" rx="34" ry="26" fill="url(#b_g1)" stroke="#01579B" stroke-width="1.5"/>
+    <ellipse cx="36" cy="48" rx="12" ry="7" fill="url(#b_sh)"/>
+    <circle cx="55" cy="46" r="11" fill="#FFF" stroke="#01579B" stroke-width="1.5"/>
+    <circle cx="57" cy="47" r="5.5" fill="#333"/>
+    <circle cx="59" cy="45" r="2" fill="#FFF"/>
+    <path d="M62 52 L78 50 L75 56 L62 56 Z" fill="url(#b_bk)" stroke="#B8860B" stroke-width="1"/>
+    <path d="M30 58 Q 20 70 24 80 Q 34 76 36 66 Z" fill="#0277BD" opacity=".7"/>
+  </svg>`,
+
+  // Tetesan air biru transparan dengan kilau
+  water:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="w_g1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#81D4FA"/><stop offset="50%" stop-color="#1CB0F6"/><stop offset="100%" stop-color="#0277BD"/></linearGradient>
+      <radialGradient id="w_sh" cx="35%" cy="50%" r="25%"><stop offset="0%" stop-color="#FFF" stop-opacity=".9"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path d="M52 12 C 38 32 28 54 28 68 C 28 82 39 92 52 92 C 65 92 76 82 76 68 C 76 54 66 32 52 12 Z" fill="#003D5B" opacity=".3" transform="translate(2,3)"/>
+    <path d="M50 10 C 36 30 26 52 26 66 C 26 80 37 90 50 90 C 63 90 74 80 74 66 C 74 52 64 30 50 10 Z" fill="url(#w_g1)" stroke="#01579B" stroke-width="1.5"/>
+    <ellipse cx="40" cy="54" rx="8" ry="14" fill="url(#w_sh)"/>
+    <circle cx="35" cy="45" r="3" fill="#FFF" opacity=".6"/>
+  </svg>`,
+
+  // Al-Quran dengan ornamen emas
+  book:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bk_g1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#66BB6A"/><stop offset="100%" stop-color="#1B5E20"/></linearGradient>
+      <linearGradient id="bk_gold" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFE082"/><stop offset="100%" stop-color="#F57F17"/></linearGradient>
+    </defs>
+    <rect x="12" y="18" width="76" height="66" rx="5" fill="#0D3B11" opacity=".4" transform="translate(2,3)"/>
+    <rect x="12" y="16" width="76" height="64" rx="5" fill="url(#bk_g1)" stroke="#0D3B11" stroke-width="2"/>
+    <rect x="18" y="22" width="64" height="52" rx="3" fill="none" stroke="url(#bk_gold)" stroke-width="2"/>
+    <circle cx="50" cy="48" r="12" fill="none" stroke="url(#bk_gold)" stroke-width="2"/>
+    <path d="M44 44 L48 52 L52 44 L56 52" stroke="url(#bk_gold)" stroke-width="1.5" fill="none"/>
+    <rect x="12" y="16" width="76" height="8" fill="url(#bk_gold)" opacity=".3"/>
+    <rect x="12" y="72" width="76" height="8" fill="url(#bk_gold)" opacity=".3"/>
+    <rect x="48" y="16" width="4" height="64" fill="#0D3B11"/>
+  </svg>`,
+
+  // Keluarga (ayah, ibu, anak) dengan hati di atas
+  family:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="fa_h" cx="35%" cy="25%" r="80%"><stop offset="0%" stop-color="#FF8A8A"/><stop offset="100%" stop-color="#FF4B4B"/></radialGradient>
+      <linearGradient id="fa_b1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#64B5F6"/><stop offset="100%" stop-color="#1565C0"/></linearGradient>
+      <linearGradient id="fa_b2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#F48FB1"/><stop offset="100%" stop-color="#C2185B"/></linearGradient>
+      <linearGradient id="fa_b3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFE082"/><stop offset="100%" stop-color="#F57F17"/></linearGradient>
+    </defs>
+    <path d="M50 12 C 45 6 35 6 35 16 C 35 24 50 30 50 30 C 50 30 65 24 65 16 C 65 6 55 6 50 12 Z" fill="url(#fa_h)" stroke="#B71C1C" stroke-width="0.8"/>
+    <circle cx="25" cy="52" r="10" fill="#FFD4A8" stroke="#A67C5A" stroke-width="1"/>
+    <rect x="17" y="62" width="16" height="24" rx="5" fill="url(#fa_b1)" stroke="#0D47A1" stroke-width="1"/>
+    <circle cx="75" cy="52" r="10" fill="#FFD4A8" stroke="#A67C5A" stroke-width="1"/>
+    <rect x="67" y="62" width="16" height="24" rx="5" fill="url(#fa_b2)" stroke="#880E4F" stroke-width="1"/>
+    <circle cx="50" cy="58" r="8" fill="#FFD4A8" stroke="#A67C5A" stroke-width="1"/>
+    <rect x="44" y="66" width="12" height="20" rx="4" fill="url(#fa_b3)" stroke="#B8860B" stroke-width="1"/>
+  </svg>`,
+
+  // Tangan dengan gradasi kulit
+  hand:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="ha_g" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFE0B2"/><stop offset="100%" stop-color="#E0A080"/></linearGradient>
+      <radialGradient id="ha_sh" cx="30%" cy="30%" r="30%"><stop offset="0%" stop-color="#FFF" stop-opacity=".7"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path d="M32 88 L32 52 C 32 48 36 46 40 48 L40 52 L40 28 C 40 24 44 22 48 24 L48 50 L48 22 C 48 18 52 16 56 18 L56 48 L56 24 C 56 20 60 18 64 20 L64 54 L64 38 C 64 34 68 32 72 34 L72 70 C 72 82 62 90 50 90 C 40 90 32 88 32 88 Z" fill="#8B6547" opacity=".3" transform="translate(2,3)"/>
+    <path d="M30 86 L30 50 C 30 46 34 44 38 46 L38 50 L38 26 C 38 22 42 20 46 22 L46 48 L46 20 C 46 16 50 14 54 16 L54 46 L54 22 C 54 18 58 16 62 18 L62 52 L62 36 C 62 32 66 30 70 32 L70 68 C 70 80 60 88 48 88 C 38 88 30 86 30 86 Z" fill="url(#ha_g)" stroke="#A67C5A" stroke-width="1.5"/>
+    <ellipse cx="42" cy="42" rx="8" ry="14" fill="url(#ha_sh)"/>
+  </svg>`,
+
+  // Mata berkilau dengan iris
+  eye:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="e_w" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF"/><stop offset="100%" stop-color="#ECEFF1"/></radialGradient>
+      <radialGradient id="e_i" cx="50%" cy="40%" r="70%"><stop offset="0%" stop-color="#42A5F5"/><stop offset="70%" stop-color="#1565C0"/><stop offset="100%" stop-color="#0D3E7F"/></radialGradient>
+    </defs>
+    <path d="M10 50 Q 50 22 90 50 Q 50 78 10 50 Z" fill="#1A237E" opacity=".3" transform="translate(2,3)"/>
+    <path d="M8 50 Q 50 20 92 50 Q 50 76 8 50 Z" fill="url(#e_w)" stroke="#263238" stroke-width="2"/>
+    <circle cx="50" cy="50" r="18" fill="url(#e_i)" stroke="#0D3E7F" stroke-width="1"/>
+    <circle cx="50" cy="50" r="9" fill="#0D1F3D"/>
+    <circle cx="54" cy="45" r="5" fill="#FFF" opacity=".85"/>
+    <circle cx="46" cy="54" r="2" fill="#FFF" opacity=".5"/>
+    <path d="M10 48 Q 16 42 20 45" stroke="#263238" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M80 45 Q 84 42 90 48" stroke="#263238" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </svg>`,
+
+  // Telinga dengan gradasi kulit
+  ear:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="ea_g" cx="40%" cy="30%" r="75%"><stop offset="0%" stop-color="#FFE0B2"/><stop offset="60%" stop-color="#FFBC92"/><stop offset="100%" stop-color="#C9916D"/></radialGradient>
+      <radialGradient id="ea_d" cx="55%" cy="55%" r="30%"><stop offset="0%" stop-color="#8B4513"/><stop offset="100%" stop-color="#D4896B"/></radialGradient>
+    </defs>
+    <path d="M42 14 C 66 10 82 28 82 52 C 82 72 74 84 58 88 C 52 88 50 80 52 74 C 58 66 62 60 62 52 C 62 42 52 40 46 46 C 40 52 34 50 28 44 C 22 36 26 18 42 14 Z" fill="#663300" opacity=".3" transform="translate(2,3)"/>
+    <path d="M40 12 C 64 8 80 26 80 50 C 80 70 72 82 56 86 C 50 86 48 78 50 72 C 56 64 60 58 60 50 C 60 40 50 38 44 44 C 38 50 32 48 26 42 C 20 34 24 16 40 12 Z" fill="url(#ea_g)" stroke="#A67C5A" stroke-width="1.5"/>
+    <path d="M52 52 C 54 56 56 58 56 64 C 56 70 52 74 52 74" fill="none" stroke="url(#ea_d)" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="42" cy="28" rx="6" ry="10" fill="#FFF" opacity=".4"/>
+  </svg>`,
+
+  // Mangkuk nasi dengan uap
+  food:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="fo_b" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#EF5350"/><stop offset="100%" stop-color="#B71C1C"/></linearGradient>
+      <linearGradient id="fo_r" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#BDBDBD"/></linearGradient>
+    </defs>
+    <path d="M20 72 C 22 80 30 88 50 88 C 70 88 78 80 80 72 Z" fill="#4A0000" opacity=".3" transform="translate(2,3)"/>
+    <ellipse cx="50" cy="62" rx="32" ry="10" fill="url(#fo_r)" stroke="#9E9E9E" stroke-width="1.2"/>
+    <circle cx="42" cy="58" r="3" fill="#FFF" stroke="#BDBDBD" stroke-width="0.5"/>
+    <circle cx="52" cy="56" r="2.5" fill="#FFF" stroke="#BDBDBD" stroke-width="0.5"/>
+    <circle cx="60" cy="60" r="3" fill="#FFF" stroke="#BDBDBD" stroke-width="0.5"/>
+    <circle cx="48" cy="62" r="2.5" fill="#FFF" stroke="#BDBDBD" stroke-width="0.5"/>
+    <path d="M18 66 Q 16 74 22 80 C 30 88 50 88 50 88 C 50 88 70 88 78 80 Q 84 74 82 66 Z" fill="url(#fo_b)" stroke="#8B0000" stroke-width="1.5"/>
+    <ellipse cx="28" cy="72" rx="6" ry="3" fill="#FFF" opacity=".3"/>
+    <g fill="none" stroke="#B0BEC5" stroke-width="2" stroke-linecap="round" opacity=".7">
+      <path d="M40 50 Q 36 40 44 30"/>
+      <path d="M50 48 Q 54 38 50 28"/>
+      <path d="M60 50 Q 64 40 56 30"/>
+    </g>
+  </svg>`,
+
+  // Tempat tidur dengan bantal
+  bed:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bd_w" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#A1887F"/><stop offset="100%" stop-color="#5D4037"/></linearGradient>
+      <linearGradient id="bd_p" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFF8E1"/><stop offset="100%" stop-color="#FFE0B2"/></linearGradient>
+      <linearGradient id="bd_bl" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#BA68C8"/><stop offset="100%" stop-color="#6A1B9A"/></linearGradient>
+    </defs>
+    <rect x="8" y="60" width="84" height="20" rx="3" fill="#3E2723" opacity=".4" transform="translate(2,3)"/>
+    <rect x="6" y="58" width="84" height="18" rx="3" fill="url(#bd_w)" stroke="#3E2723" stroke-width="1.5"/>
+    <rect x="12" y="46" width="28" height="16" rx="5" fill="url(#bd_p)" stroke="#8D6E63" stroke-width="1"/>
+    <ellipse cx="18" cy="52" rx="5" ry="3" fill="#FFF" opacity=".5"/>
+    <rect x="40" y="42" width="48" height="20" rx="4" fill="url(#bd_bl)" stroke="#4A148C" stroke-width="1.5"/>
+    <circle cx="55" cy="52" r="2" fill="#FFF" opacity=".6"/>
+    <circle cx="72" cy="50" r="1.5" fill="#FFF" opacity=".4"/>
+    <rect x="6" y="76" width="8" height="14" fill="#3E2723"/>
+    <rect x="86" y="76" width="8" height="14" fill="#3E2723"/>
+  </svg>`,
+
+  // Bayi lucu dengan pipi merah
+  baby:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="ba_f" cx="40%" cy="30%" r="75%"><stop offset="0%" stop-color="#FFE0B2"/><stop offset="100%" stop-color="#E0A080"/></radialGradient>
+      <radialGradient id="ba_sh" cx="30%" cy="25%" r="25%"><stop offset="0%" stop-color="#FFF" stop-opacity=".6"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient>
+      <linearGradient id="ba_c" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#F8BBD9"/><stop offset="100%" stop-color="#E91E63"/></linearGradient>
+    </defs>
+    <circle cx="52" cy="54" r="38" fill="#A67C5A" opacity=".3" transform="translate(2,3)"/>
+    <circle cx="50" cy="50" r="38" fill="url(#ba_f)" stroke="#A67C5A" stroke-width="1.5"/>
+    <path d="M14 26 Q 50 8 86 26 L 84 38 Q 50 30 16 38 Z" fill="url(#ba_c)" stroke="#AD1457" stroke-width="1.2"/>
+    <ellipse cx="40" cy="28" rx="10" ry="5" fill="#FFF" opacity=".4"/>
+    <ellipse cx="38" cy="48" rx="3" ry="4" fill="#333"/>
+    <ellipse cx="62" cy="48" rx="3" ry="4" fill="#333"/>
+    <ellipse cx="39" cy="46" rx="1.5" ry="2" fill="#FFF"/>
+    <ellipse cx="63" cy="46" rx="1.5" ry="2" fill="#FFF"/>
+    <circle cx="28" cy="60" r="6" fill="#FF8A80" opacity=".5"/>
+    <circle cx="72" cy="60" r="6" fill="#FF8A80" opacity=".5"/>
+    <path d="M40 66 Q 50 72 60 66" stroke="#8B4513" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </svg>`,
+
+  // Rumah dengan atap merah dan jendela
+  house:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="ho_r" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#EF5350"/><stop offset="100%" stop-color="#B71C1C"/></linearGradient>
+      <linearGradient id="ho_w" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFE082"/><stop offset="100%" stop-color="#F57F17"/></linearGradient>
+    </defs>
+    <polygon points="50,10 10,50 90,50" fill="#5D0000" opacity=".3" transform="translate(2,3)"/>
+    <polygon points="50,8 10,48 90,48" fill="url(#ho_r)" stroke="#8B0000" stroke-width="1.5"/>
+    <rect x="20" y="48" width="60" height="40" fill="url(#ho_w)" stroke="#B8860B" stroke-width="1.5"/>
+    <rect x="42" y="60" width="16" height="28" fill="#5D4037" stroke="#3E2723" stroke-width="1"/>
+    <circle cx="54" cy="74" r="1.5" fill="#FFC107"/>
+    <rect x="26" y="56" width="10" height="10" fill="#81D4FA" stroke="#0277BD" stroke-width="1"/>
+    <rect x="64" y="56" width="10" height="10" fill="#81D4FA" stroke="#0277BD" stroke-width="1"/>
+    <path d="M26 56 L36 66 M36 56 L26 66" stroke="#0277BD" stroke-width="0.8"/>
+    <path d="M64 56 L74 66 M74 56 L64 66" stroke="#0277BD" stroke-width="0.8"/>
+    <ellipse cx="30" cy="22" rx="18" ry="5" fill="url(#ho_r)" opacity=".4"/>
+  </svg>`,
+
+  // Mobil kartun merah mengkilap
+  car:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="c_b" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#EF5350"/><stop offset="100%" stop-color="#B71C1C"/></linearGradient>
+      <radialGradient id="c_sh" cx="40%" cy="30%" r="40%"><stop offset="0%" stop-color="#FFF" stop-opacity=".7"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="50" cy="82" rx="38" ry="4" fill="#000" opacity=".3"/>
+    <rect x="12" y="48" width="76" height="26" rx="8" fill="url(#c_b)" stroke="#8B0000" stroke-width="1.5"/>
+    <rect x="22" y="30" width="56" height="22" rx="10" fill="url(#c_b)" stroke="#8B0000" stroke-width="1.5"/>
+    <rect x="28" y="34" width="18" height="14" rx="3" fill="#81D4FA" stroke="#0277BD" stroke-width="1"/>
+    <rect x="54" y="34" width="18" height="14" rx="3" fill="#81D4FA" stroke="#0277BD" stroke-width="1"/>
+    <ellipse cx="35" cy="40" rx="5" ry="3" fill="#FFF" opacity=".5"/>
+    <ellipse cx="61" cy="40" rx="5" ry="3" fill="#FFF" opacity=".5"/>
+    <ellipse cx="30" cy="54" rx="10" ry="3" fill="url(#c_sh)"/>
+    <circle cx="30" cy="78" r="10" fill="#263238" stroke="#000" stroke-width="1.5"/>
+    <circle cx="30" cy="78" r="5" fill="#616161"/>
+    <circle cx="70" cy="78" r="10" fill="#263238" stroke="#000" stroke-width="1.5"/>
+    <circle cx="70" cy="78" r="5" fill="#616161"/>
+    <rect x="10" y="60" width="5" height="6" rx="1" fill="#FFEB3B"/>
+  </svg>`,
+
+  // Toilet/kamar mandi sederhana tapi rapi
+  toilet:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="t_b" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#CFD8DC"/></linearGradient>
+      <radialGradient id="t_sh" cx="40%" cy="30%" r="40%"><stop offset="0%" stop-color="#FFF" stop-opacity=".9"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="52" cy="86" rx="26" ry="4" fill="#000" opacity=".3"/>
+    <rect x="30" y="18" width="40" height="30" rx="5" fill="url(#t_b)" stroke="#78909C" stroke-width="1.5"/>
+    <rect x="34" y="22" width="32" height="22" rx="3" fill="#81D4FA" stroke="#0277BD" stroke-width="0.8"/>
+    <rect x="60" y="25" width="4" height="4" rx="1" fill="#B0BEC5"/>
+    <rect x="28" y="46" width="44" height="6" rx="2" fill="#78909C" stroke="#455A64" stroke-width="1"/>
+    <path d="M30 52 L28 84 Q 28 86 30 86 L74 86 Q 76 86 76 84 L72 52 Z" fill="url(#t_b)" stroke="#78909C" stroke-width="1.5"/>
+    <ellipse cx="52" cy="62" rx="18" ry="10" fill="#81D4FA" stroke="#0277BD" stroke-width="1"/>
+    <ellipse cx="45" cy="60" rx="6" ry="3" fill="url(#t_sh)"/>
+  </svg>`,
+
+  // Peci anak muslim dengan kilau
+  peci:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="p_g" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#388E3C"/><stop offset="100%" stop-color="#0D3B11"/></linearGradient>
+      <radialGradient id="p_sh" cx="30%" cy="30%" r="30%"><stop offset="0%" stop-color="#FFF" stop-opacity=".5"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="52" cy="78" rx="38" ry="6" fill="#000" opacity=".25"/>
+    <path d="M16 72 Q 16 26 50 22 Q 84 26 84 72 L 84 78 Q 84 82 80 82 L 20 82 Q 16 82 16 78 Z" fill="url(#p_g)" stroke="#0D3B11" stroke-width="1.5"/>
+    <ellipse cx="50" cy="28" rx="32" ry="8" fill="#2E7D32" stroke="#0D3B11" stroke-width="1"/>
+    <ellipse cx="38" cy="40" rx="14" ry="8" fill="url(#p_sh)"/>
+    <rect x="16" y="72" width="68" height="10" fill="#FFC107" opacity=".4"/>
+    <path d="M24 76 L30 76" stroke="#B8860B" stroke-width="1"/>
+    <path d="M40 76 L46 76" stroke="#B8860B" stroke-width="1"/>
+    <path d="M54 76 L60 76" stroke="#B8860B" stroke-width="1"/>
+    <path d="M70 76 L76 76" stroke="#B8860B" stroke-width="1"/>
+  </svg>`,
+
+  // Sajadah bermotif dengan corak mihrab
+  sajadah:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sj_g" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#C62828"/><stop offset="100%" stop-color="#7F0000"/></linearGradient>
+      <linearGradient id="sj_go" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFE082"/><stop offset="100%" stop-color="#F57F17"/></linearGradient>
+    </defs>
+    <ellipse cx="50" cy="88" rx="34" ry="4" fill="#000" opacity=".3"/>
+    <rect x="18" y="14" width="64" height="72" rx="4" fill="url(#sj_g)" stroke="#4A0000" stroke-width="1.5"/>
+    <rect x="22" y="18" width="56" height="64" rx="2" fill="none" stroke="url(#sj_go)" stroke-width="2"/>
+    <path d="M30 34 Q 50 14 70 34 L 70 62 L 30 62 Z" fill="none" stroke="url(#sj_go)" stroke-width="2"/>
+    <circle cx="50" cy="44" r="6" fill="none" stroke="url(#sj_go)" stroke-width="1.5"/>
+    <path d="M44 44 L56 44 M50 38 L50 50" stroke="url(#sj_go)" stroke-width="1"/>
+    <path d="M18 18 L26 14 M82 18 L74 14 M18 82 L26 86 M82 82 L74 86" stroke="url(#sj_go)" stroke-width="1.5"/>
+  </svg>`,
+
+  // Anak sedang sholat — siluet dengan peci
+  solat:`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="so_g" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#66BB6A"/><stop offset="100%" stop-color="#2E7D32"/></linearGradient>
+      <radialGradient id="so_sh" cx="30%" cy="30%" r="30%"><stop offset="0%" stop-color="#FFF" stop-opacity=".4"/><stop offset="100%" stop-color="#FFF" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="50" cy="92" rx="30" ry="3" fill="#000" opacity=".3"/>
+    <rect x="10" y="82" width="80" height="8" rx="2" fill="#7F0000" stroke="#4A0000" stroke-width="1"/>
+    <rect x="12" y="84" width="76" height="2" fill="#FFC107" opacity=".5"/>
+    <circle cx="50" cy="38" r="14" fill="#FFD4A8" stroke="#A67C5A" stroke-width="1.5"/>
+    <path d="M34 32 Q 34 20 50 18 Q 66 20 66 32 L 66 38 L 34 38 Z" fill="url(#so_g)" stroke="#0D3B11" stroke-width="1"/>
+    <ellipse cx="50" cy="22" rx="14" ry="3" fill="#388E3C"/>
+    <path d="M30 52 Q 30 44 38 44 L 62 44 Q 70 44 70 52 L 70 76 Q 70 82 62 82 L 38 82 Q 30 82 30 76 Z" fill="#FFF" stroke="#BDBDBD" stroke-width="1"/>
+    <ellipse cx="38" cy="58" rx="6" ry="10" fill="url(#so_sh)"/>
+    <circle cx="46" cy="40" r="1.5" fill="#333"/>
+    <circle cx="54" cy="40" r="1.5" fill="#333"/>
+    <path d="M46 46 Q 50 48 54 46" stroke="#333" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  </svg>`,
 };
 
-const UNITS=[
-  {n:1,title:'Allah Sayang Kita',color:'#58CC02',colorD:'#4CAF00',lessons:[{t:'Siapa Allah?',ic:ICONS.allah},{t:'Nabi Muhammad',ic:ICONS.heart},{t:'5 Rukun Islam',ic:ICONS.mosque},{t:'Cerita Sholat',ic:ICONS.star}]},
-  {n:2,title:'Bersih Dulu',color:'#1CB0F6',colorD:'#1589C4',lessons:[{t:'Sebelum Sholat',ic:ICONS.water},{t:'Baju Sholat',ic:ICONS.hand},{t:'Bersih & Kotor',ic:ICONS.water},{t:'Kamar Mandi',ic:ICONS.toilet}]},
-  {n:3,title:'Ayo Wudhu',color:'#1CB0F6',colorD:'#1589C4',lessons:[{t:'Mulai Wudhu',ic:ICONS.water},{t:'Kumur & Hidung',ic:ICONS.water},{t:'Basuh Muka',ic:ICONS.water},{t:'Wudhu Lengkap!',ic:ICONS.water}]},
-  {n:4,title:'Mulai Sholat',color:'#FFC800',colorD:'#E8A600',lessons:[{t:'Niat Sholat',ic:ICONS.star},{t:'Takbir',ic:ICONS.star},{t:'Doa Iftitah 1',ic:ICONS.book},{t:'Doa Iftitah 2',ic:ICONS.book}]},
-  {n:5,title:'Al-Fatihah',color:'#CE82FF',colorD:'#A964D6',lessons:[{t:'Fatihah Awal',ic:ICONS.book},{t:'Fatihah Utuh',ic:ICONS.book},{t:'An-Nas & Falaq',ic:ICONS.book},{t:'Ikhlas & Kautsar',ic:ICONS.book}]},
-  {n:6,title:'Surat & Bacaan',color:'#CE82FF',colorD:'#A964D6',lessons:[{t:'Ashr & Maun',ic:ICONS.book},{t:'Fil & Quraisy',ic:ICONS.book},{t:"Bacaan Ruku'",ic:ICONS.mosque},{t:'Bacaan Sujud',ic:ICONS.mosque}]},
-  {n:7,title:'Gerakan Sholat',color:'#FF9600',colorD:'#D47C00',lessons:[{t:'Tasyahud Awal',ic:ICONS.book},{t:'Tasyahud Akhir',ic:ICONS.book},{t:'Duduk & Salam',ic:ICONS.star},{t:'Sholat 2 Rakaat',ic:ICONS.mosque}]},
-  {n:8,title:'Rakaat Sholat',color:'#FF9600',colorD:'#D47C00',lessons:[{t:'Subuh',ic:ICONS.sun},{t:'Maghrib',ic:ICONS.moon},{t:'Dzuhur & Ashar',ic:ICONS.sun},{t:'Adzan',ic:ICONS.mosque}]},
-  {n:9,title:'5 Waktu Sehari',color:'#58CC02',colorD:'#4CAF00',lessons:[{t:'Subuh Rutin',ic:ICONS.sun},{t:'+ Dzuhur',ic:ICONS.sun},{t:'+ Ashar',ic:ICONS.sun},{t:'5 Waktu Penuh!',ic:ICONS.mosque}]},
-  {n:10,title:'Dzikir Sholat',color:'#FF4B4B',colorD:'#CC3333',lessons:[{t:'Istighfar',ic:ICONS.heart},{t:'Tasbih 33x',ic:ICONS.star},{t:'Ayat Kursi',ic:ICONS.book},{t:'Doa untuk Ortu',ic:ICONS.heart}]},
-  {n:11,title:'Sholat Sunnah',color:'#FF86D5',colorD:'#E75CB8',lessons:[{t:'Rawatib',ic:ICONS.star},{t:'Dhuha',ic:ICONS.sun},{t:'Witir',ic:ICONS.moon},{t:'Sholat Jumat',ic:ICONS.mosque}]},
-  {n:12,title:'LULUS!',color:'#FFC800',colorD:'#E8A600',lessons:[{t:'Pembatal Sholat',ic:ICONS.book},{t:'Sujud Sahwi',ic:ICONS.mosque},{t:'Review Semua',ic:ICONS.book},{t:'UPACARA LULUS',ic:ICONS.star}]}
+/* ====== 3 YEARS CURRICULUM ====== */
+// Each unit: {n, phase, title, color, icon, lessons: [4x {title, icon}]}
+const YEARS = [
+  {n:1, title:'FONDASI CINTA & MULAI SHOLAT', sub:'Tahun pertama', color:'#58CC02', colorD:'#4CAF00',
+   units:[
+    // FASE 1: CINTA ALLAH (Bulan 1-3)
+    {n:1, phase:'Cinta Allah', title:'Siapa Allah?', color:'#FFC800', icon:I.allah,
+     lessons:[{t:'Allah yang Menciptakan',ic:I.allah},{t:'Allah Maha Sayang',ic:I.heart},{t:'Allah Selalu Melihat',ic:I.eye},{t:'Allah Memberi Segalanya',ic:I.flower}]},
+    {n:2, phase:'Cinta Allah', title:'Allah Dekat Kita', color:'#FFC800', icon:I.heart,
+     lessons:[{t:'Allah Dengar Doa',ic:I.heart},{t:'Allah Tidak Tidur',ic:I.moon},{t:'Allah Pengampun',ic:I.heart},{t:'Allah Maha Adil',ic:I.star}]},
+    {n:3, phase:'Cinta Allah', title:'Nikmat Allah', color:'#FFC800', icon:I.star,
+     lessons:[{t:'Mata-Telinga-Mulut',ic:I.eye},{t:'Keluarga',ic:I.family},{t:'Makanan',ic:I.food},{t:'Syukur!',ic:I.star}]},
+    // FASE 2: CINTA RASULULLAH (Bulan 4-5)
+    {n:4, phase:'Cinta Rasulullah', title:'Siapa Nabi?', color:'#E91E63', icon:I.heart,
+     lessons:[{t:'Nabi Waktu Kecil',ic:I.baby},{t:'Nabi Al-Amin',ic:I.heart},{t:'Nabi Sayang Anak',ic:I.heart},{t:'Nabi Tidak Mukul',ic:I.heart}]},
+    {n:5, phase:'Cinta Rasulullah', title:'Cinta Nabi', color:'#E91E63', icon:I.heart,
+     lessons:[{t:'Sholawat Pendek',ic:I.heart},{t:'Nabi Ajari Sholat',ic:I.mosque},{t:'Selalu Senyum',ic:I.heart},{t:'Meneladani Nabi',ic:I.star}]},
+    // FASE 3: CINTA ORTU (Bulan 6-7)
+    {n:6, phase:'Cinta Orang Tua', title:'Perjuangan Ortu', color:'#1CB0F6', icon:I.family,
+     lessons:[{t:'Ibu Mengandung',ic:I.family},{t:'Ayah Kerja',ic:I.family},{t:'Doa untuk Ortu',ic:I.heart},{t:'Cium Tangan',ic:I.hand}]},
+    {n:7, phase:'Cinta Orang Tua', title:'Berbakti', color:'#1CB0F6', icon:I.heart,
+     lessons:[{t:'Tidak Boleh Uff',ic:I.heart},{t:'Bantu Pekerjaan',ic:I.hand},{t:'Dengar Ortu',ic:I.ear},{t:'Praktik Minggu',ic:I.family}]},
+    // FASE 4: MULAI IBADAH (Bulan 8-10)
+    {n:8, phase:'Mulai Ibadah', title:'Persiapan Sholat', color:'#17C3B2', icon:I.sajadah,
+     lessons:[{t:'Perlengkapan',ic:I.peci},{t:'Adab Sebelum',ic:I.sajadah},{t:'Najis',ic:I.toilet},{t:'Kamar Mandi',ic:I.toilet}]},
+    {n:9, phase:'Mulai Ibadah', title:'Wudhu', color:'#1CB0F6', icon:I.water,
+     lessons:[{t:'Niat + Tangan',ic:I.water},{t:'Muka + Lengan',ic:I.water},{t:'Kaki + Doa',ic:I.water},{t:'Wudhu Lengkap!',ic:I.water}]},
+    {n:10, phase:'Mulai Ibadah', title:'Gerakan Sholat', color:'#FF9600', icon:I.solat,
+     lessons:[{t:'Niat + Takbir',ic:I.solat},{t:'Doa Iftitah',ic:I.book},{t:'Al-Fatihah (1)',ic:I.book},{t:'Al-Fatihah Utuh',ic:I.book}]},
+    // FASE 5: SHOLAT PERTAMA (Bulan 11-12)
+    {n:11, phase:'Sholat Pertama!', title:'Merangkai', color:'#58CC02', icon:I.solat,
+     lessons:[{t:'Al-Ikhlas',ic:I.book},{t:"Ruku' + I'tidal",ic:I.solat},{t:'Sujud + Duduk',ic:I.solat},{t:'Tasyahud + Salam',ic:I.book}]},
+    {n:12, phase:'Sholat Pertama!', title:'LULUS TAHUN 1!', color:'#FFC800', icon:I.star,
+     lessons:[{t:'Subuh Pertama!',ic:I.sun},{t:'Rutin Subuh',ic:I.sun},{t:'Review Tahun 1',ic:I.solat},{t:'UPACARA LULUS',ic:I.star}]},
+   ]},
+
+  {n:2, title:'RUTIN 5 WAKTU & DZIKIR', sub:'Tahun kedua', color:'#FF9600', colorD:'#D47C00',
+   units:[
+    {n:1, phase:'Penguatan', title:'Review Tahun 1', color:'#FF9600', icon:I.book,
+     lessons:[{t:'Review Wudhu',ic:I.water},{t:'Review Al-Fatihah',ic:I.book},{t:'Review Gerakan',ic:I.mosque},{t:'Subuh Mantap',ic:I.sun}]},
+    {n:2, phase:'Tambah Waktu', title:'+ Dzuhur', color:'#FF9600', icon:I.sun,
+     lessons:[{t:'Niat Dzuhur',ic:I.star},{t:'4 Rakaat?',ic:I.mosque},{t:'Tasyahud Awal',ic:I.book},{t:'Subuh+Dzuhur',ic:I.sun}]},
+    {n:3, phase:'Tambah Waktu', title:'+ Ashar', color:'#FF9600', icon:I.sun,
+     lessons:[{t:'Niat Ashar',ic:I.star},{t:'Waktu Ashar',ic:I.sun},{t:'Review 3 Waktu',ic:I.mosque},{t:'3 Waktu Rutin',ic:I.mosque}]},
+    {n:4, phase:'Tambah Waktu', title:'+ Maghrib', color:'#FF9600', icon:I.moon,
+     lessons:[{t:'Niat Maghrib',ic:I.star},{t:'3 Rakaat',ic:I.mosque},{t:'4 Waktu',ic:I.moon},{t:'Rutin 4',ic:I.mosque}]},
+    {n:5, phase:'Tambah Waktu', title:'5 Waktu Penuh!', color:'#58CC02', icon:I.mosque,
+     lessons:[{t:'Niat Isya',ic:I.star},{t:'5 Waktu Rutin',ic:I.mosque},{t:'Review Niat 5 Waktu',ic:I.star},{t:'LULUS 5 WAKTU!',ic:I.star}]},
+    {n:6, phase:'Surat Baru', title:'Surat Perlindungan', color:'#CE82FF', icon:I.book,
+     lessons:[{t:'An-Nas',ic:I.book},{t:'Al-Falaq',ic:I.book},{t:'Al-Ikhlas',ic:I.book},{t:'Murojaah',ic:I.book}]},
+    {n:7, phase:'Surat Baru', title:'Surat Pendek', color:'#CE82FF', icon:I.book,
+     lessons:[{t:"Al-'Ashr",ic:I.book},{t:"Al-Ma'un",ic:I.book},{t:'Al-Fil',ic:I.book},{t:'Quraisy',ic:I.book}]},
+    {n:8, phase:'Bacaan Rukun', title:'Bacaan Gerakan', color:'#FF9600', icon:I.mosque,
+     lessons:[{t:"Ruku'",ic:I.mosque},{t:"I'tidal",ic:I.mosque},{t:'Sujud',ic:I.mosque},{t:'Duduk Sujud',ic:I.mosque}]},
+    {n:9, phase:'Dzikir', title:'Dzikir Sholat', color:'#E91E63', icon:I.heart,
+     lessons:[{t:'Istighfar',ic:I.heart},{t:'Allaahumma antas',ic:I.heart},{t:'Tasbih 33x',ic:I.star},{t:'Kalimat Penutup',ic:I.heart}]},
+    {n:10, phase:'Dzikir', title:'Hafalan Dzikir', color:'#E91E63', icon:I.book,
+     lessons:[{t:'Ayat Kursi (1)',ic:I.book},{t:'Ayat Kursi (2)',ic:I.book},{t:"Mu'awwidzatain",ic:I.book},{t:'Doa Ortu',ic:I.heart}]},
+    {n:11, phase:'Doa Harian', title:'Doa Hari-hari', color:'#17C3B2', icon:I.heart,
+     lessons:[{t:'Makan & Minum',ic:I.food},{t:'Tidur & Bangun',ic:I.bed},{t:'Rumah & Kendaraan',ic:I.house},{t:'Belajar',ic:I.book}]},
+    {n:12, phase:'Selesai', title:'LULUS TAHUN 2!', color:'#FFC800', icon:I.star,
+     lessons:[{t:'Review Semua',ic:I.mosque},{t:'Audisi Sholat',ic:I.mosque},{t:'Rencana Tahun 3',ic:I.star},{t:'UPACARA LULUS',ic:I.star}]},
+   ]},
+
+  {n:3, title:'PENDALAMAN & AKHLAQ', sub:'Tahun ketiga', color:'#CE82FF', colorD:'#A964D6',
+   units:[
+    {n:1, phase:'Review', title:'Review Kuat', color:'#CE82FF', icon:I.book,
+     lessons:[{t:'Semua Wudhu',ic:I.water},{t:'Semua Surat',ic:I.book},{t:'Semua Dzikir',ic:I.heart},{t:'Sholat Lancar',ic:I.mosque}]},
+    {n:2, phase:'Review', title:'Penguatan', color:'#CE82FF', icon:I.star,
+     lessons:[{t:'Tajwid Dasar',ic:I.book},{t:'Makharij Huruf',ic:I.book},{t:'Khusyu\'',ic:I.heart},{t:'Konsistensi',ic:I.mosque}]},
+    {n:3, phase:'Makna', title:'Makna Al-Fatihah', color:'#CE82FF', icon:I.book,
+     lessons:[{t:'Arti Ayat 1-2',ic:I.book},{t:'Arti Ayat 3-4',ic:I.book},{t:'Arti Ayat 5-7',ic:I.book},{t:'Renungan Utuh',ic:I.heart}]},
+    {n:4, phase:'Makna', title:'Makna Bacaan', color:'#CE82FF', icon:I.book,
+     lessons:[{t:"Makna Ruku' Sujud",ic:I.mosque},{t:'Makna Tasyahud',ic:I.book},{t:'Makna Salam',ic:I.heart},{t:'Sholat = Percakapan',ic:I.heart}]},
+    {n:5, phase:'Sunnah', title:'Rawatib', color:'#FF9600', icon:I.star,
+     lessons:[{t:'Sebelum Subuh',ic:I.sun},{t:'Sebelum Dzuhur',ic:I.sun},{t:'Setelah Maghrib',ic:I.moon},{t:'Setelah Isya',ic:I.moon}]},
+    {n:6, phase:'Sunnah', title:'Dhuha', color:'#FFC800', icon:I.sun,
+     lessons:[{t:'Waktu Dhuha',ic:I.sun},{t:'2 Rakaat',ic:I.mosque},{t:'Doa Dhuha',ic:I.heart},{t:'Rutin Seminggu',ic:I.sun}]},
+    {n:7, phase:'Sunnah', title:'Witir & Tahajud', color:'#4A148C', icon:I.moon,
+     lessons:[{t:'Witir',ic:I.moon},{t:'Pengenalan Tahajud',ic:I.moon},{t:'Doa Malam',ic:I.heart},{t:'Praktik',ic:I.mosque}]},
+    {n:8, phase:'Surat Panjang', title:'Al-Mulk (Opsional)', color:'#CE82FF', icon:I.book,
+     lessons:[{t:'Ayat 1-5',ic:I.book},{t:'Ayat 6-15',ic:I.book},{t:'Ayat 16-30',ic:I.book},{t:'Keutamaan',ic:I.star}]},
+    {n:9, phase:'Kisah Nabi', title:'10 Nabi (Opsional)', color:'#17C3B2', icon:I.heart,
+     lessons:[{t:'Adam & Nuh',ic:I.heart},{t:'Ibrahim & Musa',ic:I.heart},{t:'Isa & Yunus',ic:I.heart},{t:'Nabi Lainnya',ic:I.book}]},
+    {n:10, phase:'Akhlaq', title:'Akhlaq di Sekolah', color:'#E91E63', icon:I.family,
+     lessons:[{t:'Jujur',ic:I.heart},{t:'Sabar',ic:I.heart},{t:'Disiplin',ic:I.star},{t:'Tolong Menolong',ic:I.family}]},
+    {n:11, phase:'Adab', title:'Adab Sosial', color:'#E91E63', icon:I.family,
+     lessons:[{t:'Adab Guru',ic:I.family},{t:'Adab Teman',ic:I.family},{t:'Adab Tetangga',ic:I.house},{t:'Adab Tamu',ic:I.house}]},
+    {n:12, phase:'Puncak', title:'MENUJU BALIGH', color:'#FFC800', icon:I.star,
+     lessons:[{t:'Apa itu Baligh?',ic:I.star},{t:'Persiapan',ic:I.book},{t:'Komitmen',ic:I.heart},{t:'UPACARA AKHIR!',ic:I.star}]},
+   ]}
 ];
 
-const LESSONS_DATA={
-  '1-1':[
-    {type:'tell',img:ICONS.allah,text:'Halo! Kita mau belajar tentang <b>Allah</b>.'},
-    {type:'tell',img:ICONS.sun,text:'Siapa yang buat matahari?<br/><b>Allah!</b>'},
-    {type:'tell',img:ICONS.flower,text:'Siapa yang buat bunga cantik?<br/><b>Allah juga!</b>'},
-    {type:'tell',img:ICONS.bird,text:'Siapa yang buat burung bisa terbang?<br/><b>Allah Yang Maha Hebat!</b>'},
-    {type:'quiz',q:'Siapa yang menciptakan semua?',opts:[{ic:ICONS.allah,text:'Allah',correct:true},{ic:ICONS.car,text:'Mobil'},{ic:ICONS.bird,text:'Burung'},{ic:ICONS.flower,text:'Bunga'}]},
-    {type:'tell',img:ICONS.heart,text:'<b>Allah sayang sama kamu!</b> Itu kenapa kita sholat.'},
-    {type:'quiz',q:'Kenapa kita sholat?',opts:[{ic:ICONS.heart,text:'Allah sayang kita',correct:true},{ic:ICONS.food,text:'Karena lapar'},{ic:ICONS.bed,text:'Karena ngantuk'}]}
+/* ====== LESSON DETAILED STEPS (Year 1 full, Year 2-3 template) ====== */
+const STEPS = {
+  // YEAR 1 UNIT 1: Siapa Allah?
+  '1-1-1':[
+    {type:'tell',card:'yellow',img:I.allah,text:'Ada yang tahu siapa yang buat <b>matahari</b>?'},
+    {type:'tell',card:'yellow',img:I.sun,text:'Itu <b>Allah</b>! Maha Hebat, ya?'},
+    {type:'tell',card:'pink',img:I.flower,text:'Allah juga yang buat bunga, kupu-kupu, kucing...'},
+    {type:'quiz',q:'Siapa yang buat semuanya?',opts:[{ic:I.allah,text:'Allah',correct:true},{ic:I.car,text:'Mobil'},{ic:I.bird,text:'Burung'}]},
+    {type:'tell',card:'yellow',img:I.star,text:'Allah yang menciptakan <b>segalanya</b>.'}
   ],
-  '1-2':[
-    {type:'tell',img:ICONS.heart,text:'Kenalkan <b>Nabi Muhammad ﷺ</b>.'},
-    {type:'tell',img:ICONS.star,text:'Beliau <b>sangat sayang</b> sama anak-anak.'},
-    {type:'tell',img:ICONS.mosque,text:'Nabi mengajari kita <b>cara sholat</b>.'},
-    {type:'listen',ar:'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ',tr:'Allahumma sholli ala Muhammad',arti:'Ya Allah, berkahi Nabi Muhammad',speak:'Allahumma sholli ala Muhammad'},
-    {type:'quiz',q:'Siapa mengajari sholat?',opts:[{ic:ICONS.heart,text:'Nabi Muhammad',correct:true},{ic:ICONS.car,text:'Supir'},{ic:ICONS.bird,text:'Burung'}]}
+  '1-1-2':[
+    {type:'tell',card:'pink',img:I.heart,text:'Ayah-ibu sayang kamu. Tapi <b>Allah lebih sayang</b>!'},
+    {type:'tell',card:'yellow',img:I.allah,text:'Nama Allah: <b>Ar-Rahman</b> (Maha Pengasih)'},
+    {type:'tell',card:'pink',img:I.heart,text:'Dan <b>Ar-Rahim</b> (Maha Penyayang)'},
+    {type:'listen',ar:'الرَّحْمَٰنُ الرَّحِيمُ',tr:'Ar-Rahmaanur Rahiim',arti:'Maha Pengasih, Maha Penyayang',speak:'Ar-Rahmaanur Rahiim'},
+    {type:'quiz',q:'Allah itu...',opts:[{ic:I.heart,text:'Sayang kita',correct:true},{ic:I.food,text:'Lapar'}]}
   ],
-  '1-3':[
-    {type:'tell',img:ICONS.mosque,text:'Islam punya <b>5 rukun</b>. Ayo hitung!'},
-    {type:'tell',img:ICONS.star,text:'<b>1. Syahadat</b>'},
-    {type:'tell',img:ICONS.mosque,text:'<b>2. Sholat</b> (5x sehari)'},
-    {type:'tell',img:ICONS.heart,text:'<b>3. Zakat</b> (berbagi)'},
-    {type:'tell',img:ICONS.sun,text:'<b>4. Puasa</b> (Ramadhan)'},
-    {type:'tell',img:ICONS.star,text:'<b>5. Haji</b> (ke Mekkah)'},
-    {type:'quiz',q:'Berapa rukun Islam?',opts:[{ic:ICONS.star,text:'3'},{ic:ICONS.star,text:'5',correct:true},{ic:ICONS.star,text:'10'}]}
+  '1-1-3':[
+    {type:'tell',card:'blue',img:I.eye,text:'Allah selalu lihat kita. Sekarang, besok, kapanpun.'},
+    {type:'tell',card:'blue',img:I.eye,text:'Bahkan waktu kita <b>sembunyi di kamar</b>, Allah tetap lihat.'},
+    {type:'tell',card:'yellow',img:I.heart,text:'Tapi Allah lihat <b>karena sayang</b>, bukan galak.'},
+    {type:'quiz',q:'Kalau Nawyan main diam-diam, Allah...',opts:[{ic:I.eye,text:'Tetap lihat',correct:true},{ic:I.bed,text:'Tidur'}]},
+    {type:'tell',card:'yellow',img:I.star,text:'Jadi, kita pilih yang baik — Allah tahu!'}
   ],
-  '1-4':[
-    {type:'tell',img:ICONS.moon,text:'Dulu Nabi <b>naik ke langit</b> malam-malam.'},
-    {type:'tell',img:ICONS.star,text:'Bertemu para nabi dan <b>Allah</b>.'},
-    {type:'tell',img:ICONS.mosque,text:'Allah beri hadiah: <b>sholat 5x sehari</b>!'},
-    {type:'tell',img:ICONS.heart,text:'Jadi sholat itu <b>hadiah Allah</b>!'},
-    {type:'quiz',q:'Sholat itu apa?',opts:[{ic:ICONS.heart,text:'Hadiah Allah',correct:true},{ic:ICONS.food,text:'Makanan'},{ic:ICONS.car,text:'Mainan'}]}
+  '1-1-4':[
+    {type:'tell',card:'yellow',img:I.food,text:'Siapa yang kasih <b>makanan</b> di meja? Allah!'},
+    {type:'tell',card:'blue',img:I.family,text:'Siapa yang kasih <b>ayah-ibu</b>? Allah!'},
+    {type:'tell',card:'pink',img:I.heart,text:'Semua yang kita punya — dari <b>Allah</b>.'},
+    {type:'listen',ar:'اَلْحَمْدُ لِلَّهِ',tr:'Alhamdulillah',arti:'Segala puji bagi Allah',speak:'Alhamdulillah'},
+    {type:'tell',card:'yellow',img:I.star,text:'Setiap dapat sesuatu: <b>&quot;Alhamdulillah!&quot;</b>'}
   ],
-  '2-1':[
-    {type:'tell',img:ICONS.water,text:'Sebelum sholat harus <b>bersih</b>!'},
-    {type:'tell',img:ICONS.hand,text:'Badan bersih, baju bersih, tempat bersih.'},
-    {type:'quiz',q:'Apa yang harus bersih?',opts:[{ic:ICONS.hand,text:'Badan & baju',correct:true},{ic:ICONS.car,text:'Mobil'},{ic:ICONS.food,text:'Makanan'}]}
+
+  // YEAR 1 UNIT 2: Allah Dekat Kita
+  '1-2-1':[
+    {type:'tell',card:'pink',img:I.heart,text:'Allah <b>dengar semua doa kita</b>. Tidak ada yang terlewat.'},
+    {type:'tell',card:'yellow',img:I.star,text:'Mau minta apa saja — Allah dengar.'},
+    {type:'tell',card:'blue',img:I.heart,text:'&quot;Ya Allah, Nawyan minta sehat...&quot; — Allah dengar!'},
+    {type:'quiz',q:'Allah dengar doa kita...',opts:[{ic:I.heart,text:'Selalu',correct:true},{ic:I.bed,text:'Kadang-kadang'}]}
   ],
-  '2-2':[
-    {type:'tell',img:ICONS.mosque,text:'Pakai <b>baju khusus sholat</b>.'},
-    {type:'tell',img:ICONS.star,text:'Anak laki: peci & baju panjang.'},
-    {type:'quiz',q:'Baju sholat harus?',opts:[{ic:ICONS.star,text:'Rapi & bersih',correct:true},{ic:ICONS.food,text:'Ada sausnya'}]}
+  '1-2-2':[
+    {type:'tell',card:'blue',img:I.moon,text:'Orang bisa tidur. Polisi bisa tidur.'},
+    {type:'tell',card:'yellow',img:I.allah,text:'Tapi <b>Allah tidak pernah tidur</b>!'},
+    {type:'tell',card:'pink',img:I.heart,text:'Saat Nawyan tidur, Allah yang jaga. Tidak usah takut.'},
+    {type:'listen',ar:'لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ',tr:'Laa ta\'khudzuhuu sinatuw wa laa naum',arti:'Allah tidak mengantuk & tidak tidur',speak:'Laa ta\'khudzuhuu sinatuw wa laa naum'}
   ],
-  '2-3':[
-    {type:'tell',img:ICONS.water,text:'Najis itu <b>kotor</b> menurut agama.'},
-    {type:'tell',img:ICONS.toilet,text:'Najis: pipis, pup, darah.'},
-    {type:'tell',img:ICONS.water,text:'Kena najis? <b>Cuci pakai air!</b>'},
-    {type:'quiz',q:'Mana yang najis?',opts:[{ic:ICONS.toilet,text:'Pipis',correct:true},{ic:ICONS.water,text:'Air'},{ic:ICONS.flower,text:'Bunga'}]}
+  '1-2-3':[
+    {type:'tell',card:'pink',img:I.heart,text:'Kita semua kadang <b>salah</b>. Itu biasa.'},
+    {type:'tell',card:'yellow',img:I.heart,text:'Tapi Allah <b>Maha Pengampun</b>. Tinggal minta maaf!'},
+    {type:'listen',ar:'أَسْتَغْفِرُ اللَّهَ',tr:'Astaghfirullaah',arti:'Aku mohon ampun kepada Allah',speak:'Astaghfirullaah'},
+    {type:'quiz',q:'Kalau Nawyan salah, bilang apa?',opts:[{ic:I.heart,text:'Astaghfirullah',correct:true},{ic:I.food,text:'Laper!'}]}
   ],
-  '2-4':[
-    {type:'tell',img:ICONS.toilet,text:'Masuk kamar mandi kaki <b>kiri</b> dulu.'},
-    {type:'listen',ar:'اللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْخُبْثِ وَالْخَبَائِثِ',tr:'Allahumma inni a\'udzu bika minal khubutsi wal khabaa-its',arti:'Ya Allah, lindungi aku',speak:'Allahumma inni a\'udzu bika minal khubutsi wal khabaa-its'},
-    {type:'tell',img:ICONS.water,text:'Selesai? <b>Cebok pakai air</b> sampai bersih.'},
+  '1-2-4':[
+    {type:'tell',card:'yellow',img:I.star,text:'Allah <b>Maha Adil</b>. Tidak pilih kasih.'},
+    {type:'tell',card:'pink',img:I.heart,text:'Anak yang baik dapat <b>hadiah surga</b>.'},
+    {type:'tell',card:'blue',img:I.star,text:'Nawyan mau jadi anak yang bagaimana?'},
+    {type:'quiz',q:'Mau jadi anak...',opts:[{ic:I.heart,text:'Baik & sayang',correct:true},{ic:I.car,text:'Kaya'}]}
+  ],
+
+  // YEAR 1 UNIT 3: Nikmat Allah
+  '1-3-1':[
+    {type:'tell',card:'blue',img:I.eye,text:'Coba tutup mata 1 menit. Susah kan?'},
+    {type:'tell',card:'yellow',img:I.ear,text:'Coba tutup telinga. Sepi!'},
+    {type:'tell',card:'pink',img:I.heart,text:'Mata & telinga — <b>nikmat besar dari Allah</b>.'},
+    {type:'tell',card:'yellow',img:I.star,text:'Jangan lupa bilang: Alhamdulillah!'}
+  ],
+  '1-3-2':[
+    {type:'tell',card:'blue',img:I.family,text:'Allah kasih Nawyan <b>ayah-ibu</b>.'},
+    {type:'tell',card:'pink',img:I.heart,text:'Tidak semua anak punya. Kita <b>beruntung</b>.'},
+    {type:'tell',card:'yellow',img:I.family,text:'Peluk ayah-ibu sekarang. Bilang: makasih!'}
+  ],
+  '1-3-3':[
+    {type:'tell',card:'yellow',img:I.food,text:'Makanan di meja — dari Allah.'},
+    {type:'tell',card:'blue',img:I.food,text:'Jangan buang. Harus <b>dihargai</b>.'},
+    {type:'listen',ar:'بِسْمِ اللَّهِ',tr:'Bismillah',arti:'Dengan nama Allah',speak:'Bismillah'},
+    {type:'tell',card:'yellow',img:I.star,text:'Sebelum makan: <b>Bismillah</b>. Sesudah: <b>Alhamdulillah</b>.'}
+  ],
+  '1-3-4':[
+    {type:'tell',card:'yellow',img:I.star,text:'Sekarang <b>hitung</b> nikmat Allah hari ini!'},
+    {type:'tell',card:'pink',img:I.heart,text:'Mata ✓ Telinga ✓ Keluarga ✓ Makanan ✓...'},
+    {type:'tell',card:'yellow',img:I.star,text:'Banyak banget! <b>Alhamdulillah</b>.'}
+  ],
+
+  // YEAR 1 UNIT 4: Siapa Nabi?
+  '1-4-1':[
+    {type:'tell',card:'pink',img:I.baby,text:'Nabi Muhammad lahir <b>yatim</b>.'},
+    {type:'tell',card:'pink',img:I.heart,text:'Ibu beliau wafat saat beliau 6 tahun — seumur Nawyan!'},
+    {type:'tell',card:'yellow',img:I.star,text:'Tapi Allah selalu <b>jaga</b> Nabi. Dan sekarang menjaga Nawyan juga.'}
+  ],
+  '1-4-2':[
+    {type:'tell',card:'yellow',img:I.heart,text:'Nabi dijuluki <b>Al-Amin</b> (yang dipercaya).'},
+    {type:'tell',card:'blue',img:I.star,text:'Karena Nabi <b>selalu jujur</b>. Tidak pernah bohong.'},
+    {type:'quiz',q:'Al-Amin artinya...',opts:[{ic:I.heart,text:'Dipercaya',correct:true},{ic:I.food,text:'Lapar'}]}
+  ],
+  '1-4-3':[
+    {type:'tell',card:'pink',img:I.heart,text:'Saat sholat, <b>cucu Nabi</b> naik ke punggungnya!'},
+    {type:'tell',card:'yellow',img:I.heart,text:'Nabi tidak marah. Malah <b>memperpanjang sujud</b>.'},
+    {type:'tell',card:'pink',img:I.heart,text:'Nabi sayang banget sama anak-anak.'}
+  ],
+  '1-4-4':[
+    {type:'tell',card:'pink',img:I.heart,text:'Nabi seumur hidup <b>tidak pernah mukul anak</b>.'},
+    {type:'tell',card:'yellow',img:I.heart,text:'Marah boleh — tapi tidak boleh mukul.'},
+    {type:'tell',card:'blue',img:I.star,text:'Nawyan juga: marah OK, mukul NO.'}
+  ],
+
+  // YEAR 1 UNIT 5: Cinta Nabi
+  '1-5-1':[
+    {type:'tell',card:'pink',img:I.heart,text:'<b>Sholawat</b> itu doa buat Nabi.'},
+    {type:'listen',ar:'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ',tr:'Allahumma sholli \'alaa Muhammad',arti:'Ya Allah, berkahi Nabi Muhammad',speak:'Allahumma sholli \'alaa Muhammad'},
+    {type:'tell',card:'yellow',img:I.star,text:'Setiap dengar nama Nabi — <b>baca sholawat</b>!'}
+  ],
+  '1-5-2':[
+    {type:'tell',card:'yellow',img:I.mosque,text:'Ingat — sholat itu <b>hadiah Allah</b>.'},
+    {type:'tell',card:'pink',img:I.heart,text:'Yang ajari caranya? <b>Nabi Muhammad</b>!'},
+    {type:'quiz',q:'Siapa ajari cara sholat?',opts:[{ic:I.heart,text:'Nabi Muhammad',correct:true},{ic:I.car,text:'Supir'}]}
+  ],
+  '1-5-3':[
+    {type:'tell',card:'yellow',img:I.heart,text:'Nabi <b>selalu tersenyum</b>.'},
+    {type:'tell',card:'pink',img:I.heart,text:'Senyum Nabi seperti matahari.'},
+    {type:'tell',card:'blue',img:I.star,text:'Tantangan: senyum ke 5 orang hari ini!'}
+  ],
+  '1-5-4':[
+    {type:'tell',card:'pink',img:I.heart,text:'Cinta itu <b>meniru</b>.'},
+    {type:'tell',card:'yellow',img:I.star,text:'Cinta Nabi? Tiru sifatnya: jujur, sayang, suka senyum.'},
+    {type:'tell',card:'pink',img:I.heart,text:'Nawyan pasti bisa!'}
+  ],
+
+  // YEAR 1 UNIT 6: Perjuangan Ortu
+  '1-6-1':[
+    {type:'tell',card:'pink',img:I.baby,text:'Waktu Nawyan di perut ibu — <b>9 bulan</b>!'},
+    {type:'tell',card:'pink',img:I.heart,text:'Ibu makan, semua untuk Nawyan.'},
+    {type:'tell',card:'yellow',img:I.family,text:'Peluk ibu. Bilang: <b>makasih bu!</b>'}
+  ],
+  '1-6-2':[
+    {type:'tell',card:'blue',img:I.family,text:'Setiap pagi ayah <b>kerja</b>.'},
+    {type:'tell',card:'yellow',img:I.star,text:'Hujan, panas, capek — untuk Nawyan.'},
+    {type:'tell',card:'pink',img:I.heart,text:'Cium tangan ayah. Terima kasih!'}
+  ],
+  '1-6-3':[
+    {type:'tell',card:'pink',img:I.heart,text:'Setiap hari <b>doakan ortu</b>.'},
+    {type:'listen',ar:'رَبِّ اغْفِرْ لِيْ وَلِوَالِدَيَّ',tr:'Rabbighfirli wa liwaalidayya warhamhumaa kamaa rabbayaani shaghiiraa',arti:'Ya Allah, sayangi ortu Nawyan',speak:'Rabbighfirli wa liwaalidayya warhamhuma kamaa rabbayaani shaghiiraa'}
+  ],
+  '1-6-4':[
+    {type:'tell',card:'yellow',img:I.hand,text:'<b>Cium tangan</b> ortu sebelum sekolah, pulang, tidur.'},
+    {type:'tell',card:'pink',img:I.heart,text:'Tangan ortu mulia — sudah kerja keras.'}
+  ],
+
+  // YEAR 1 UNIT 7: Berbakti
+  '1-7-1':[
+    {type:'tell',card:'pink',img:I.heart,text:'Al-Quran bilang: <b>jangan bilang &quot;uff&quot;</b> pun ke ortu.'},
+    {type:'tell',card:'blue',img:I.ear,text:'Bentak tidak boleh. Nada kasar tidak boleh.'},
+    {type:'quiz',q:'Kalau ortu panggil, Nawyan bilang...',opts:[{ic:I.heart,text:'Iya, Bu/Yah',correct:true},{ic:I.heart,text:'Ah males'}]}
+  ],
+  '1-7-2':[
+    {type:'tell',card:'yellow',img:I.hand,text:'Ibu capek ngurus rumah.'},
+    {type:'tell',card:'blue',img:I.family,text:'Bantu <b>1 tugas</b> hari ini!'},
+    {type:'quiz',q:'Bantuan sederhana...',opts:[{ic:I.hand,text:'Rapikan mainan',correct:true},{ic:I.bed,text:'Tidur seharian'}]}
+  ],
+  '1-7-3':[
+    {type:'tell',card:'blue',img:I.ear,text:'Ortu bicara — <b>pandang matanya</b>.'},
+    {type:'tell',card:'pink',img:I.heart,text:'Jangan sibuk mainan. Fokus dengar.'}
+  ],
+  '1-7-4':[
+    {type:'tell',card:'yellow',img:I.star,text:'Minggu istimewa ortu!'},
+    {type:'tell',card:'pink',img:I.heart,text:'Doa ✓ Cium tangan ✓ Bantu ✓ Dengar ✓'},
+    {type:'tell',card:'yellow',img:I.family,text:'Hebat, Nawyan!'}
+  ],
+
+  // YEAR 1 UNIT 8: Persiapan Sholat
+  '1-8-1':[
+    {type:'tell',card:'blue',img:I.mosque,text:'Nawyan butuh <b>perlengkapan sholat</b>.'},
+    {type:'tell',card:'yellow',img:I.mosque,text:'Peci, baju, sajadah kecil. Semua pribadi Nawyan.'}
+  ],
+  '1-8-2':[
+    {type:'tell',card:'blue',img:I.water,text:'Sebelum sholat: <b>bersih</b>.'},
+    {type:'tell',card:'yellow',img:I.hand,text:'Cek: badan, baju, tempat.'},
+    {type:'quiz',q:'Sebelum sholat harus...',opts:[{ic:I.water,text:'Bersih',correct:true},{ic:I.food,text:'Lapar'}]}
+  ],
+  '1-8-3':[
+    {type:'tell',card:'blue',img:I.water,text:'<b>Najis</b> = kotoran menurut agama.'},
+    {type:'tell',card:'yellow',img:I.toilet,text:'Pipis, BAB, darah — najis.'},
+    {type:'tell',card:'blue',img:I.water,text:'Kena? Cuci sampai bersih!'}
+  ],
+  '1-8-4':[
+    {type:'tell',card:'blue',img:I.toilet,text:'Masuk kamar mandi: kaki <b>kiri</b>.'},
+    {type:'listen',ar:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ',tr:'Allahumma inni a\'udzu bika minal khubutsi wal khabaa-its',arti:'Ya Allah, lindungi aku',speak:'Allahumma inni a\'udzu bika minal khubutsi wal khabaa-its'},
     {type:'listen',ar:'غُفْرَانَكَ',tr:'Ghufraanaka',arti:'Aku mohon ampun-Mu',speak:'Ghufranaka'}
   ],
-  '3-1':[
-    {type:'tell',img:ICONS.water,text:'<b>Wudhu</b> = cuci-cuci sebelum sholat!'},
-    {type:'tell',img:ICONS.hand,text:'Pakai <b>air bersih</b> ya.'},
-    {type:'listen',ar:'نَوَيْتُ الْوُضُوْءَ',tr:'Nawaitul wudhuu-a',arti:'Aku niat wudhu',speak:'Nawaitul wudhuu-a lillahi ta\'ala'},
-    {type:'quiz',q:'Wudhu pakai apa?',opts:[{ic:ICONS.water,text:'Air',correct:true},{ic:ICONS.food,text:'Susu'},{ic:ICONS.bird,text:'Udara'}]}
+
+  // YEAR 1 UNIT 9: Wudhu
+  '1-9-1':[
+    {type:'tell',card:'blue',img:I.water,text:'<b>Wudhu</b> = cuci-cuci sebelum sholat!'},
+    {type:'listen',ar:'نَوَيْتُ الْوُضُوءَ',tr:'Nawaitul wudhuu-a lillaahi ta\'aalaa',arti:'Aku niat wudhu karena Allah',speak:'Nawaitul wudhuu-a lillaahi ta\'ala'},
+    {type:'tell',card:'yellow',img:I.hand,text:'1. Cuci <b>telapak tangan</b> 3x. 2. Kumur 3x. 3. Hidung 3x.'}
   ],
-  '3-2':[
-    {type:'tell',img:ICONS.hand,text:'1. Cuci <b>telapak tangan</b> 3x.'},
-    {type:'tell',img:ICONS.water,text:'2. <b>Kumur-kumur</b> 3x.'},
-    {type:'tell',img:ICONS.water,text:'3. <b>Hirup air ke hidung</b> 3x.'},
-    {type:'quiz',q:'Setelah cuci tangan?',opts:[{ic:ICONS.water,text:'Kumur-kumur',correct:true},{ic:ICONS.bed,text:'Tidur'},{ic:ICONS.food,text:'Makan'}]}
+  '1-9-2':[
+    {type:'tell',card:'blue',img:I.water,text:'4. Basuh <b>muka</b> 3x (dahi ke dagu).'},
+    {type:'tell',card:'yellow',img:I.hand,text:'5. Basuh <b>tangan kanan</b> ke siku, lalu kiri. 3x.'},
+    {type:'quiz',q:'Berapa kali basuh muka?',opts:[{ic:I.star,text:'3x',correct:true},{ic:I.star,text:'10x'}]}
   ],
-  '3-3':[
-    {type:'tell',img:ICONS.water,text:'4. <b>Basuh muka</b> 3x dari dahi ke dagu.'},
-    {type:'tell',img:ICONS.hand,text:'5. Basuh <b>tangan kanan</b> ke siku 3x, lalu kiri.'},
-    {type:'quiz',q:'Berapa kali basuh muka?',opts:[{ic:ICONS.star,text:'3 kali',correct:true},{ic:ICONS.star,text:'10 kali'},{ic:ICONS.star,text:'100 kali'}]}
+  '1-9-3':[
+    {type:'tell',card:'blue',img:I.water,text:'6. Usap <b>kepala</b> 1x.'},
+    {type:'tell',card:'blue',img:I.ear,text:'7. Usap <b>telinga</b>.'},
+    {type:'tell',card:'blue',img:I.water,text:'8. Basuh <b>kaki</b> kanan-kiri. 3x.'},
+    {type:'listen',ar:'أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ',tr:'Asyhadu allaa ilaaha illallaah...',arti:'Aku bersaksi tiada Tuhan selain Allah',speak:'Asyhadu alla ilaha illallah'}
   ],
-  '3-4':[
-    {type:'tell',img:ICONS.water,text:'7. <b>Usap kepala</b> 1x.'},
-    {type:'tell',img:ICONS.water,text:'8. <b>Usap telinga</b>.'},
-    {type:'tell',img:ICONS.water,text:'9. Basuh <b>kaki</b> kanan & kiri 3x.'},
-    {type:'listen',ar:'أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ',tr:'Asyhadu alla ilaaha illallaah',arti:'Aku bersaksi tiada Tuhan selain Allah',speak:'Asyhadu alla ilaha illallah'},
-    {type:'tell',img:ICONS.star,text:'<b>Wudhu selesai!</b> Siap sholat!'}
+  '1-9-4':[
+    {type:'tell',card:'yellow',img:I.star,text:'<b>Hebat!</b> Wudhu lengkap!'},
+    {type:'tell',card:'blue',img:I.water,text:'Yang membatalkan: pipis, BAB, kentut, tidur pulas.'},
+    {type:'tell',card:'yellow',img:I.star,text:'Kalau batal — ulangi wudhu.'}
   ],
-  '4-1':[
-    {type:'tell',img:ICONS.mosque,text:'<b>Niat</b> di dalam hati.'},
-    {type:'tell',img:ICONS.star,text:'Subuh: niatnya sholat Subuh 2 rakaat.'},
-    {type:'listen',ar:'أُصَلِّيْ فَرْضَ الصُّبْحِ',tr:'Usholli fardhas shubhi',arti:'Aku sholat Subuh fardhu',speak:'Usholli fardhas shubhi rok\'ataini lillahi ta\'ala'}
+
+  // YEAR 1 UNIT 10: Gerakan
+  '1-10-1':[
+    {type:'tell',card:'yellow',img:I.star,text:'<b>Niat</b> di hati: &quot;Aku sholat karena cinta Allah.&quot;'},
+    {type:'tell',card:'blue',img:I.hand,text:'Angkat tangan sejajar telinga.'},
+    {type:'listen',ar:'اللَّهُ أَكْبَرُ',tr:'Allaahu akbar',arti:'Allah Maha Besar',speak:'Allaahu Akbar'}
   ],
-  '4-2':[
-    {type:'tell',img:ICONS.hand,text:'Angkat <b>kedua tangan</b> sejajar telinga.'},
-    {type:'listen',ar:'اللهُ أَكْبَرُ',tr:'Allaahu akbar',arti:'Allah Maha Besar',speak:'Allahu Akbar'},
-    {type:'tell',img:ICONS.star,text:'Tangan <b>disedekap</b> di dada.'}
+  '1-10-2':[
+    {type:'listen',ar:'اللَّهُ أَكْبَرُ كَبِيرًا',tr:'Allaahu akbar kabiiraa, walhamdu lillaahi katsiiraa',arti:'Allah Maha Besar, segala puji bagi Allah',speak:'Allaahu akbar kabiiraa, walhamdu lillaahi katsiiraa'},
+    {type:'listen',ar:'وَسُبْحَانَ اللَّهِ بُكْرَةً',tr:'Wa subhaanallaahi bukrataw wa ashiilaa',arti:'Maha Suci Allah pagi dan petang',speak:'Wa subhanallahi bukrataw wa ashila'}
   ],
-  '4-3':[
-    {type:'tell',img:ICONS.book,text:'Baca <b>Doa Iftitah</b>.'},
-    {type:'listen',ar:'اللهُ أَكْبَرُ كَبِيْرًا',tr:'Allaahu akbar kabiiraa',arti:'Allah Maha Besar',speak:'Allahu Akbar kabira'},
-    {type:'listen',ar:'وَالْحَمْدُ لِلهِ كَثِيْرًا',tr:'Walhamdu lillaahi katsiiraa',arti:'Segala puji bagi Allah',speak:'Walhamdu lillahi katsira'}
+  '1-10-3':[
+    {type:'tell',card:'purple',img:I.book,text:'<b>Al-Fatihah</b> — jantung sholat!'},
+    {type:'listen',ar:'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',tr:'Bismillaahir rahmaanir rahiim',arti:'Dengan nama Allah',speak:'Bismillahir rahmanir rahim'},
+    {type:'listen',ar:'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',tr:'Alhamdu lillaahi rabbil \'aalamiin',arti:'Puji Allah Tuhan semesta',speak:'Alhamdu lillahi rabbil alamin'}
   ],
-  '4-4':[
-    {type:'listen',ar:'وَسُبْحَانَ اللهِ بُكْرَةً وَأَصِيْلًا',tr:'Wa subhaanallaahi bukrataw wa ashiilaa',arti:'Maha Suci Allah pagi dan petang',speak:'Wa subhanallahi bukrataw wa ashila'},
-    {type:'tell',img:ICONS.star,text:'<b>Hebat!</b> Pembuka sholat sudah bisa!'}
+  '1-10-4':[
+    {type:'listen',ar:'الرَّحْمَٰنِ الرَّحِيمِ',tr:'Ar-rahmaanir rahiim. Maaliki yaumid diin',arti:'Maha Pengasih. Penguasa hari akhir',speak:'Ar-rahmanir rahim. Maliki yaumid din'},
+    {type:'listen',ar:'إِيَّاكَ نَعْبُدُ',tr:'Iyyaaka na\'budu wa iyyaaka nasta\'iin',arti:'Hanya pada-Mu menyembah',speak:'Iyyaaka na\'budu wa iyyaaka nasta\'in'},
+    {type:'listen',ar:'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ',tr:'Ihdinash shiraathal mustaqiim',arti:'Tunjukkan jalan lurus',speak:'Ihdinash shirathal mustaqim'}
   ],
-  '5-1':[
-    {type:'tell',img:ICONS.book,text:'<b>Al-Fatihah</b> surat pertama Al-Quran.'},
-    {type:'listen',ar:'بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ',tr:'Bismillaahir rahmaanir rahiim',arti:'Dengan nama Allah',speak:'Bismillahir rahmanir rahim'},
-    {type:'listen',ar:'اَلْحَمْدُ لِلهِ رَبِّ الْعَالَمِيْنَ',tr:'Alhamdu lillaahi rabbil \'aalamiin',arti:'Puji bagi Allah',speak:'Alhamdu lillahi rabbil alamin'}
+
+  // YEAR 1 UNIT 11: Merangkai
+  '1-11-1':[
+    {type:'listen',ar:'قُلْ هُوَ اللَّهُ أَحَدٌ',tr:'Qul huwallaahu ahad',arti:'Allah itu satu',speak:'Qul huwallahu ahad'},
+    {type:'listen',ar:'اللَّهُ الصَّمَدُ',tr:'Allaahush shamad',arti:'Allah tempat bergantung',speak:'Allahush shamad'},
+    {type:'listen',ar:'لَمْ يَلِدْ وَلَمْ يُولَدْ',tr:'Lam yalid wa lam yuulad',arti:'Tidak beranak, tidak diperanakkan',speak:'Lam yalid walam yulad'}
   ],
-  '5-2':[
-    {type:'listen',ar:'اَلرَّحْمٰنِ الرَّحِيْمِ',tr:'Ar-rahmaanir rahiim',arti:'Maha Pengasih Penyayang',speak:'Ar-rahmanir rahim'},
-    {type:'listen',ar:'مَالِكِ يَوْمِ الدِّيْنِ',tr:'Maaliki yaumid diin',arti:'Penguasa hari akhir',speak:'Maliki yaumid din'},
-    {type:'listen',ar:'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِيْنُ',tr:'Iyyaaka na\'budu wa iyyaaka nasta\'iin',arti:'Hanya pada-Mu menyembah',speak:'Iyyaaka na\'budu wa iyyaaka nasta\'in'},
-    {type:'listen',ar:'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ',tr:'Ihdinash shiraathal mustaqiim',arti:'Tunjukan jalan lurus',speak:'Ihdinash shirathal mustaqim'}
+  '1-11-2':[
+    {type:'tell',card:'yellow',img:I.mosque,text:'<b>Ruku\'</b>: bungkuk, tangan pegang lutut.'},
+    {type:'listen',ar:'سُبْحَانَ رَبِّيَ الْعَظِيمِ',tr:"Subhaana rabbiyal 'azhiimi wa bi hamdih",arti:'Maha Suci Tuhan Maha Agung',speak:'Subhana rabbiyal adzimi wa bihamdih'},
+    {type:'listen',ar:'سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ',tr:'Sami\'allaahu liman hamidah. Rabbanaa wa lakal hamdu',arti:'Allah mendengar yang memuji-Nya',speak:'Sami\'allahu liman hamidah'}
   ],
-  '5-3':[
-    {type:'listen',ar:'قُلْ أَعُوْذُ بِرَبِّ النَّاسِ',tr:'Qul a\'uudzu bi rabbin naas',arti:'Aku berlindung kepada Tuhan manusia',speak:'Qul a\'udzu birabbin nas'},
-    {type:'tell',img:ICONS.heart,text:'<b>An-Nas</b> untuk perlindungan.'},
-    {type:'listen',ar:'قُلْ أَعُوْذُ بِرَبِّ الْفَلَقِ',tr:'Qul a\'uudzu bi rabbil falaq',arti:'Aku berlindung kepada Tuhan subuh',speak:'Qul a\'udzu birabbil falaq'}
+  '1-11-3':[
+    {type:'tell',card:'yellow',img:I.mosque,text:'<b>Sujud</b>: dahi di lantai, 7 anggota nyentuh.'},
+    {type:'listen',ar:'سُبْحَانَ رَبِّيَ الْأَعْلَى',tr:"Subhaana rabbiyal a'laa wa bi hamdih",arti:'Maha Suci Tuhan Maha Tinggi',speak:'Subhana rabbiyal a\'la wa bihamdih'},
+    {type:'listen',ar:'رَبِّ اغْفِرْ لِي',tr:'Rabbighfirlii warhamnii wajburnii warfa\'nii warzuqnii wahdinii wa \'aafinii wa\'fu \'annii',arti:'Ya Allah, ampuni dan rahmati aku',speak:'Rabbighfirli warhamni wajburni warfa\'ni warzuqni wahdini wa \'aafini wa\'fu \'anni'}
   ],
-  '5-4':[
-    {type:'listen',ar:'قُلْ هُوَ اللهُ أَحَدٌ',tr:'Qul huwallaahu ahad',arti:'Allah itu satu',speak:'Qul huwallahu ahad'},
-    {type:'listen',ar:'اللهُ الصَّمَدُ',tr:'Allaahush shamad',arti:'Allah tempat bergantung',speak:'Allahush shamad'},
-    {type:'listen',ar:'إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ',tr:'Innaa a\'thainaakal kautsar',arti:'Kami beri nikmat banyak',speak:'Innaa a\'thainaakal kautsar'}
+  '1-11-4':[
+    {type:'listen',ar:'التَّحِيَّاتُ لِلَّهِ',tr:'At-tahiyyaatu lillaah, assalaamu \'alaika ayyuhan nabiyy...',arti:'Segala penghormatan bagi Allah',speak:'At-tahiyyaatu lillaah, assalaamu \'alaika ayyuhan nabiyy'},
+    {type:'listen',ar:'السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ',tr:'Assalaamu\'alaikum wa rahmatullaah',arti:'Keselamatan dan rahmat Allah',speak:'Assalaamu\'alaikum wa rahmatullaah'},
+    {type:'tell',card:'yellow',img:I.star,text:'Salam ke kanan dan kiri. <b>Sholat selesai!</b>'}
   ],
-  '6-3':[
-    {type:'tell',img:ICONS.mosque,text:'<b>Ruku\'</b>: badan membungkuk, tangan pegang lutut.'},
-    {type:'listen',ar:'سُبْحَانَ رَبِّيَ الْعَظِيْمِ وَبِحَمْدِهِ',tr:'Subhaana rabbiyal \'azhiimi wa bi hamdih',arti:'Maha Suci Tuhan Maha Agung',speak:'Subhana rabbiyal adzimi wa bihamdih'}
+
+  // YEAR 1 UNIT 12: LULUS!
+  '1-12-1':[
+    {type:'tell',card:'yellow',img:I.sun,text:'<b>Besok Subuh</b> — Nawyan sholat pertama!'},
+    {type:'tell',card:'pink',img:I.family,text:'Bareng ayah/ibu. Momen bersejarah.'},
+    {type:'tell',card:'yellow',img:I.star,text:'MasyaAllah — Nawyan hebat!'}
   ],
-  '6-4':[
-    {type:'tell',img:ICONS.mosque,text:'<b>Sujud</b>: dahi menyentuh lantai.'},
-    {type:'listen',ar:'سُبْحَانَ رَبِّيَ الْأَعْلَى وَبِحَمْدِهِ',tr:'Subhaana rabbiyal a\'laa wa bi hamdih',arti:'Maha Suci Tuhan Maha Tinggi',speak:'Subhana rabbiyal a\'la wa bihamdih'}
+  '1-12-2':[
+    {type:'tell',card:'yellow',img:I.sun,text:'Target: subuh <b>7 hari dari 7</b>!'},
+    {type:'tell',card:'pink',img:I.heart,text:'Bangun 10 menit sebelum subuh, wudhu, sholat.'}
   ],
-  '7-4':[
-    {type:'tell',img:ICONS.mosque,text:'Sekarang <b>gabung semua</b> jadi sholat utuh!'},
-    {type:'tell',img:ICONS.star,text:'Niat → Takbir → Iftitah → Fatihah → Ruku\' → Sujud → Ulang → Tasyahud → Salam'},
-    {type:'quiz',q:'Setelah Takbir, apa?',opts:[{ic:ICONS.book,text:'Doa Iftitah',correct:true},{ic:ICONS.bed,text:'Tidur'},{ic:ICONS.food,text:'Makan'}]},
-    {type:'tell',img:ICONS.heart,text:'<b>Selamat!</b> Sudah bisa sholat 2 rakaat!'}
+  '1-12-3':[
+    {type:'tell',card:'yellow',img:I.star,text:'Review: wudhu, niat, takbir, Fatihah, ruku\', sujud, salam.'},
+    {type:'tell',card:'blue',img:I.mosque,text:'Semua sudah dipelajari. Keren!'}
   ],
-  '10-1':[
-    {type:'tell',img:ICONS.heart,text:'Setelah salam, baca <b>istighfar 3x</b>.'},
-    {type:'listen',ar:'أَسْتَغْفِرُ اللهَ الْعَظِيْمَ',tr:'Astaghfirullaahal \'azhiim',arti:'Aku mohon ampun Allah',speak:'Astaghfirullahal azhim'}
-  ],
-  '10-2':[
-    {type:'listen',ar:'سُبْحَانَ اللهِ',tr:'Subhaanallaah (33x)',arti:'Maha Suci Allah',speak:'Subhanallah'},
-    {type:'listen',ar:'اَلْحَمْدُ لِلهِ',tr:'Alhamdulillaah (33x)',arti:'Puji bagi Allah',speak:'Alhamdulillah'},
-    {type:'listen',ar:'اللهُ أَكْبَرُ',tr:'Allaahu akbar (33x)',arti:'Allah Maha Besar',speak:'Allahu akbar'}
-  ],
-  '10-4':[
-    {type:'tell',img:ICONS.heart,text:'Doakan <b>orang tua</b>mu!'},
-    {type:'listen',ar:'رَبِّ اغْفِرْ لِيْ وَلِوَالِدَيَّ',tr:'Rabbighfirlii wa liwaalidayya warhamhumaa kamaa rabbayaanii shaghiiraa',arti:'Ya Allah sayangi aku dan orang tuaku',speak:'Rabbighfirli wa liwaalidayya warhamhuma kamaa rabbayani shaghira'}
-  ],
-  '12-4':[
-    {type:'tell',img:ICONS.star,text:'<b>SELAMAT!</b> Kamu sudah LULUS!'},
-    {type:'tell',img:ICONS.mosque,text:'Sekarang sholat adalah <b>bagian hidup kamu</b>.'},
-    {type:'tell',img:ICONS.heart,text:'Peluk ayah & ibu, ucapkan terima kasih!'}
+  '1-12-4':[
+    {type:'tell',card:'yellow',img:I.star,text:'<b>UPACARA LULUS TAHUN 1!</b>'},
+    {type:'tell',card:'pink',img:I.heart,text:'Setahun penuh — cinta Allah, Rasul, ortu, & sholat!'},
+    {type:'tell',card:'yellow',img:I.star,text:'Siap Tahun 2? Allah cinta Nawyan!'}
   ]
 };
 
-function stepsFor(unit,li){
-  const k=`${unit.n}-${li+1}`;
-  if(LESSONS_DATA[k]) return LESSONS_DATA[k];
-  const l=unit.lessons[li];
-  return[
-    {type:'tell',img:l.ic,text:`Ayo belajar <b>${l.t}</b>!`},
-    {type:'tell',img:ICONS.star,text:`Bagian dari ${unit.title}.`},
-    {type:'quiz',q:'Siap belajar?',opts:[{ic:ICONS.heart,text:'Siap!',correct:true},{ic:ICONS.bed,text:'Mau tidur'}]}
+/* ====== DEFAULT STEPS ====== */
+function stepsFor(y, u, l){
+  const k=`${y}-${u}-${l}`;
+  if(STEPS[k]) return STEPS[k];
+  const year = YEARS[y-1];
+  const unit = year.units[u-1];
+  const lesson = unit.lessons[l-1];
+  return [
+    {type:'tell',card:'yellow',img:lesson.ic,text:`Ayo belajar <b>${lesson.t}</b>!`},
+    {type:'tell',card:'pink',img:I.star,text:`Bagian dari ${unit.title}.`},
+    {type:'quiz',q:'Siap belajar?',opts:[{ic:I.heart,text:'Siap!',correct:true},{ic:I.bed,text:'Ngantuk'}]}
   ];
 }
 
+/* ====== TIPS ====== */
 const TIPS=[
-  'Duduk di samping anak. Keteladanan > instruksi.',
-  'Baca teks bersama dengan suara ekspresif.',
-  'Puji spesifik: "Wah hafal cepat!"',
-  'Kalau salah, cukup tunjukkan yang benar.',
-  '1 pelajaran per hari cukup. Jangan buru-buru.',
-  'Nyanyikan bacaan seperti lagu.',
-  'Beri hadiah kecil tiap 5 bintang.',
-  'Sholat tepat waktu di depan anak.',
-  'Ulang pelajaran lama juga.',
-  'Cerita nabi sebelum tidur.',
+  'Cinta > instruksi. Anak yang cinta akan taat sendiri.',
+  'Duduk di samping anak saat belajar. Kebersamaan penting.',
+  'Cerita > ceramah. 1 kisah = 100 nasihat.',
+  'Puji spesifik: "Wudhunya rapi, Nawyan!" — bukan cuma "pintar".',
+  'Tidak ada marah saat salah. Tunjukkan yang benar dengan lembut.',
+  '1 koreksi per hari. Jangan overload anak.',
+  'Untuk usia 7, JANGAN bicara "dosa". Fokus ke pahala & cinta.',
+  'Hari santai itu penting. Beri 1 hari/minggu libur.',
+  'Cium tangan 3x sehari — membangun ikatan.',
+  'Doakan anak Anda setiap malam. Ini paling berpengaruh.',
 ];
 
-const app=document.getElementById('app');
-const welcome=document.getElementById('welcome');
+/* ====== STATE HELPERS ====== */
+function key(y,u,l){return `${y}-${u}-${l}`;}
+function isDone(y,u,l){return state.completed.includes(key(y,u,l));}
+function isUnlocked(y,u,l){
+  if(y===1 && u===1 && l===1) return true;
+  if(l>1) return isDone(y,u,l-1);
+  if(u>1) return isDone(y,u-1,4);
+  return isDone(y-1,12,4);
+}
+function unitDone(y,u){return [1,2,3,4].every(l=>isDone(y,u,l));}
+function yearDone(y){return YEARS[y-1].units.every(u=>unitDone(y,u.n));}
+function todayKey(){const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;}
 
+/* ====== INIT & START ====== */
 function startApp(){
   const n=(document.getElementById('nameInput').value||'Nawyan').trim();
   state.name=n;state.started=true;save();
-  welcome.style.display='none';
-  app.style.display='block';
+  document.getElementById('welcome').style.display='none';
+  document.getElementById('app').style.display='block';
   document.getElementById('parentBtn').style.display='grid';
-  renderPath();
-  updateTopBar();
+  renderAll();
 }
 
-function updateTopBar(){
+function renderAll(){
+  updateMascot();
+  renderTopBar();
+  renderPath();
+  renderToday();
+}
+
+function updateMascot(){
+  const level = currentMascotLevel();
+  document.getElementById('mascotTop').innerHTML = mascotSVG(level);
+  document.getElementById('welcomeMascot').outerHTML = `<div class="welcome-mascot" id="welcomeMascot">${mascotSVG(1)}</div>`;
+}
+
+function renderTopBar(){
   document.getElementById('heartsCount').textContent=state.hearts;
   document.getElementById('streakCount').textContent=state.streak;
   document.getElementById('xpCount').textContent=state.xp;
 }
 
-function isDone(u,l){return state.completed.includes(`${u}-${l}`);}
-function isUnlocked(u,l){
-  if(u===1&&l===1)return true;
-  if(l>1)return isDone(u,l-1);
-  return isDone(u-1,4);
+/* ====== MODE TOGGLE ====== */
+function setMode(m){
+  document.getElementById('tabPath').classList.toggle('active', m==='path');
+  document.getElementById('tabToday').classList.toggle('active', m==='today');
+  document.getElementById('pathView').style.display = m==='path'?'block':'none';
+  document.getElementById('todayView').style.display = m==='today'?'block':'none';
+  if(m==='today') renderToday();
 }
 
+/* ====== PATH ====== */
 function renderPath(){
-  const c=document.getElementById('pathContainer');
-  c.innerHTML=UNITS.map(u=>`
-    <div class="unit-header" style="background:${u.color};box-shadow:0 4px 0 ${u.colorD}">
-      <div><div class="uh-label">UNIT ${u.n}</div><div class="uh-title">${u.title}</div></div>
-      <button class="uh-btn">${u.lessons.filter((_,i)=>isDone(u.n,i+1)).length}/4</button>
-    </div>
-    <div class="path">
-      ${u.lessons.map((l,i)=>{
-        const lNum=i+1;const done=isDone(u.n,lNum);const unlocked=isUnlocked(u.n,lNum);
-        let cls='locked';if(done)cls='done';else if(unlocked)cls='current';
-        const off=(u.n*4+i)%8;
-        return `<div class="node-row" data-offset="${off}"><button class="node ${cls}" ${unlocked?`onclick="openLesson(${u.n},${lNum})"`:''}><div class="ring ${done?'done':''}"></div><div class="fill"><div class="node-icon">${l.ic}</div></div></button></div>`;
-      }).join('')}
-    </div>
-  `).join('');
+  const c=document.getElementById('pathView');
+  let html='';
+  for(const y of YEARS){
+    const ud = y.units.filter(u=>unitDone(y.n,u.n)).length;
+    const yearUnlocked = y.n===1 || yearDone(y.n-1);
+    html += `<div class="year-banner ${yearUnlocked?'':'locked'}" style="background:${yearUnlocked?`linear-gradient(135deg,${y.color},${y.colorD})`:'#9E9E9E'}">
+      <div class="y-label">TAHUN ${y.n}${yearUnlocked?'':' 🔒'}</div>
+      <div class="y-title">${y.title}</div>
+      <div class="y-sub">${y.sub} • ${ud}/12 bulan</div>
+    </div>`;
+    if(!yearUnlocked){
+      html += `<div style="padding:20px;text-align:center;color:#999;font-weight:700;font-size:13px">Selesaikan Tahun ${y.n-1} untuk membuka</div>`;
+      continue;
+    }
+    let lastPhase = null;
+    for(const u of y.units){
+      if(u.phase !== lastPhase){
+        html += `<div class="phase-label">— ${u.phase.toUpperCase()} —</div>`;
+        lastPhase = u.phase;
+      }
+      const ucomp = [1,2,3,4].filter(l=>isDone(y.n,u.n,l)).length;
+      html += `<div class="unit-header" style="background:${u.color};box-shadow:0 4px 0 rgba(0,0,0,.2)">
+        <div><div class="uh-label">BULAN ${u.n}</div><div class="uh-title">${u.title}</div></div>
+        <div class="uh-count">${ucomp}/4</div>
+      </div>
+      <div class="path">`;
+      for(let li=0;li<u.lessons.length;li++){
+        const l=u.lessons[li];
+        const lNum=li+1;
+        const done=isDone(y.n,u.n,lNum);
+        const unlocked=isUnlocked(y.n,u.n,lNum);
+        let cls='locked';
+        if(done)cls='done';
+        else if(unlocked)cls='current';
+        const off=li%4;
+        html += `<div class="node-row" data-off="${off}">
+          <button class="node ${cls}" onclick="${unlocked?`openLesson(${y.n},${u.n},${lNum})`:'showLocked()'}">
+            <div class="ring ${done?'done':''}"></div>
+            <div class="fill"><div class="node-icon">${l.ic}</div></div>
+          </button>
+        </div>`;
+      }
+      html += '</div>';
+    }
+  }
+  c.innerHTML = html;
   setTimeout(()=>{const cur=document.querySelector('.node.current');if(cur)cur.scrollIntoView({behavior:'smooth',block:'center'});},200);
 }
 
-let currentLesson=null,currentStep=0,lessonHearts=5,lastAnswer=null;
+/* ====== HARI INI / CEKLIS ====== */
+function renderToday(){
+  const c=document.getElementById('todayView');
+  const tk=todayKey();
+  const today = state.prayers[tk] || {};
+  const muro = state.murojaah[tk] || false;
+  const kbk = state.kebaikan[tk] || false;
+  const prayers = ['subuh','dzuhur','ashar','maghrib','isya'];
+  const labels = {subuh:'Subuh',dzuhur:'Dzuhur',ashar:'Ashar',maghrib:'Maghrib',isya:'Isya'};
 
-function openLesson(u,l){
-  currentLesson={u,l,unit:UNITS[u-1],lessonIdx:l-1};
-  currentLesson.steps=stepsFor(currentLesson.unit,currentLesson.lessonIdx);
-  currentStep=0;lessonHearts=state.hearts;
+  // Weekly view
+  const d=new Date();
+  const dayNames=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+  let weekHtml='';
+  for(let i=6;i>=0;i--){
+    const wd = new Date(d);wd.setDate(d.getDate()-i);
+    const k=`${wd.getFullYear()}-${wd.getMonth()+1}-${wd.getDate()}`;
+    const pr = state.prayers[k]||{};
+    const count = prayers.filter(p=>pr[p]).length;
+    let cls='miss';
+    if(count===5) cls='full';
+    else if(count>0) cls='partial';
+    const isToday = k===tk;
+    if(isToday) cls='today';
+    weekHtml += `<div class="day-cell ${cls}"><div class="dn">${dayNames[wd.getDay()]}</div><div class="dd">${wd.getDate()}</div><div class="dp">${count}/5</div></div>`;
+  }
+
+  // Weekly total
+  let weeklyTotal=0,weeklyDays=0;
+  for(let i=0;i<7;i++){
+    const wd = new Date(d);wd.setDate(d.getDate()-i);
+    const k=`${wd.getFullYear()}-${wd.getMonth()+1}-${wd.getDate()}`;
+    const pr = state.prayers[k]||{};
+    const count = prayers.filter(p=>pr[p]).length;
+    weeklyTotal+=count;
+    if(count>0)weeklyDays++;
+  }
+
+  c.innerHTML = `
+    <div class="today-hero">
+      <h2>Hari Ini</h2>
+      <p>${state.name}, yuk kita ceklis sholat hari ini!</p>
+      <div class="date">${new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}</div>
+    </div>
+
+    <div class="checklist-card">
+      <h3>✓ Sholat 5 Waktu</h3>
+      <div class="prayer-row">
+        ${prayers.map(p=>`
+          <div class="prayer-box ${today[p]?'done':''}" onclick="togglePrayer('${p}')">
+            <div class="pn">${labels[p]}</div>
+            <div class="pc">${today[p]?'✓':'○'}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="extra-check">
+        <div class="extra-btn ${muro?'done':''}" onclick="toggleExtra('murojaah')">📖 Murojaah Hari Ini</div>
+        <div class="extra-btn ${kbk?'done':''}" onclick="toggleExtra('kebaikan')">❤️ Kebaikan Hari Ini</div>
+      </div>
+    </div>
+
+    <div class="weekly-view">
+      <h3>📅 Minggu Ini</h3>
+      <div class="week-days">${weekHtml}</div>
+      <div class="weekly-summary">Minggu ini: <b>${weeklyTotal}/35</b> sholat • <b>${weeklyDays}</b> hari aktif</div>
+    </div>
+
+    <div class="relax-banner">🌿 Hari santai boleh — yang penting besok lanjut!</div>
+  `;
+}
+
+function togglePrayer(p){
+  const tk=todayKey();
+  if(!state.prayers[tk]) state.prayers[tk]={};
+  state.prayers[tk][p] = !state.prayers[tk][p];
+  if(state.prayers[tk][p]) state.stars += 2;
+  else state.stars = Math.max(0,state.stars-2);
+  save();
+  renderTopBar();
+  renderToday();
+}
+
+function toggleExtra(kind){
+  const tk=todayKey();
+  const target = kind==='murojaah'?state.murojaah:state.kebaikan;
+  target[tk] = !target[tk];
+  if(target[tk]) state.stars += 3;
+  else state.stars = Math.max(0,state.stars-3);
+  save();
+  renderTopBar();
+  renderToday();
+}
+
+/* ====== LESSON PLAYER ====== */
+let curY=0,curU=0,curL=0,curStep=0,lHearts=5,lastAns=null,curSteps=[];
+
+function openLesson(y,u,l){
+  curY=y;curU=u;curL=l;
+  curSteps = stepsFor(y,u,l);
+  curStep=0;lHearts=state.hearts;
   document.getElementById('lesson').classList.add('show');
-  state.lastPlayed=`${u}-${l}`;save();
   renderStep();
 }
-
-function closeLesson(){
-  document.getElementById('lesson').classList.remove('show');
-  currentLesson=null;
-}
+function closeLesson(){document.getElementById('lesson').classList.remove('show');}
 
 function renderStep(){
-  const step=currentLesson.steps[currentStep];
-  const total=currentLesson.steps.length;
-  document.getElementById('progFill').style.width=(currentStep/total*100)+'%';
-  document.getElementById('lessonHearts').textContent=lessonHearts;
+  const step=curSteps[curStep];
+  const total=curSteps.length;
+  document.getElementById('progFill').style.width=(curStep/total*100)+'%';
+  document.getElementById('lessonHearts').textContent=lHearts;
   const content=document.getElementById('stepContent');
   const bottom=document.getElementById('lessonBottom');
-  lastAnswer=null;
+  lastAns=null;
 
   if(step.type==='tell'){
-    content.innerHTML=`<div class="step-tell"><div class="img-card">${step.img}</div><div style="margin-top:20px;padding:0 10px"><h2>${step.text}</h2></div></div>`;
+    content.innerHTML=`<div class="step-tell">
+      <div class="img-card ${step.card||''}">${step.img}</div>
+      <div style="margin-top:14px;padding:0 8px"><h2>${step.text}</h2></div>
+    </div>`;
     bottom.innerHTML=`<button class="big-btn" onclick="nextStep()">LANJUT</button>`;
   }
   else if(step.type==='listen'){
-    const safeSpeak=step.speak.replace(/'/g,"\\'").replace(/"/g,'&quot;');
-    content.innerHTML=`<div style="text-align:center;margin-top:20px"><div style="font-weight:900;color:#666;font-size:14px;letter-spacing:1px">DENGAR & BACA</div></div><div class="listen-card"><div class="ar">${step.ar}</div><div class="tr">${step.tr}</div><div style="font-size:13px;color:#999;margin:6px 0 10px">"${step.arti}"</div></div><button class="play-btn" onclick="playAudio(this,'${safeSpeak}')"><svg style="width:18px;height:18px" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>DENGAR</button>`;
+    const safe=step.speak.replace(/'/g,"\\'").replace(/"/g,'&quot;');
+    content.innerHTML=`<div style="text-align:center;margin-top:14px"><div style="font-weight:900;color:#666;font-size:13px;letter-spacing:1px">DENGAR & BACA</div></div>
+      <div class="listen-card">
+        <div class="ar">${step.ar}</div>
+        <div class="tr">${step.tr}</div>
+        <div style="font-size:12px;color:#999;margin:4px 0 8px">"${step.arti}"</div>
+      </div>
+      <button class="play-btn" onclick="playAudio(this,'${safe}')">
+        <svg style="width:16px;height:16px" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+        DENGAR
+      </button>`;
     bottom.innerHTML=`<button class="big-btn" onclick="nextStep()">SUDAH!</button>`;
   }
   else if(step.type==='quiz'){
-    content.innerHTML=`<div style="margin-top:10px;text-align:center"><div style="font-weight:900;color:#666;font-size:14px;letter-spacing:1px">PILIH JAWABAN</div></div><div class="quiz-q">${step.q}</div><div class="quiz-opts">${step.opts.map((o,i)=>`<button class="quiz-opt" onclick="selectOpt(this,${i})">${o.ic}<div>${o.text}</div></button>`).join('')}</div>`;
+    content.innerHTML=`<div style="margin-top:8px;text-align:center"><div style="font-weight:900;color:#666;font-size:13px;letter-spacing:1px">PILIH JAWABAN</div></div>
+      <div class="quiz-q">${step.q}</div>
+      <div class="quiz-opts">${step.opts.map((o,i)=>`<button class="quiz-opt" onclick="selectOpt(this,${i})">${o.ic}<div>${o.text}</div></button>`).join('')}</div>`;
     bottom.innerHTML=`<button class="big-btn disabled" id="checkBtn" onclick="checkQuiz()">CEK</button>`;
   }
 }
@@ -578,48 +1352,47 @@ function renderStep(){
 function selectOpt(btn,idx){
   document.querySelectorAll('.quiz-opt').forEach(b=>b.classList.remove('selected'));
   btn.classList.add('selected');
-  lastAnswer=idx;
+  lastAns=idx;
   const cb=document.getElementById('checkBtn');
   if(cb)cb.classList.remove('disabled');
 }
 
 function checkQuiz(){
-  const step=currentLesson.steps[currentStep];
-  if(lastAnswer===null)return;
-  const chosen=step.opts[lastAnswer];
+  const step=curSteps[curStep];
+  if(lastAns===null)return;
+  const chosen=step.opts[lastAns];
   const opts=document.querySelectorAll('.quiz-opt');
   if(chosen.correct){
-    opts[lastAnswer].classList.add('correct');
-    showFeedback(true);
-    setTimeout(()=>nextStep(),1200);
+    opts[lastAns].classList.add('correct');
+    showFb(true);
+    setTimeout(()=>nextStep(),1000);
   }else{
-    opts[lastAnswer].classList.add('wrong');
+    opts[lastAns].classList.add('wrong');
     step.opts.forEach((o,i)=>{if(o.correct)opts[i].classList.add('correct');});
-    lessonHearts--;
-    document.getElementById('lessonHearts').textContent=lessonHearts;
-    showFeedback(false);
-    if(lessonHearts<=0){setTimeout(()=>failLesson(),1500);}
-    else{setTimeout(()=>nextStep(),1800);}
+    lHearts--;
+    document.getElementById('lessonHearts').textContent=lHearts;
+    showFb(false);
+    if(lHearts<=0){setTimeout(failLesson,1500);}
+    else{setTimeout(nextStep,1500);}
   }
 }
 
-function showFeedback(ok){
-  document.getElementById('lessonBottom').innerHTML=`<div class="feedback-bar ${ok?'correct':'wrong'}"><div class="feedback-text">${ok?'Hebat!':'Coba lagi ya'}</div></div>`;
+function showFb(ok){
+  document.getElementById('lessonBottom').innerHTML=`<div class="feedback-bar ${ok?'correct':'wrong'}"><div class="feedback-text">${ok?'Hebat!':'Jawaban yang benar'}</div></div>`;
 }
 
 function nextStep(){
-  currentStep++;
-  if(currentStep>=currentLesson.steps.length)completeLesson();
+  curStep++;
+  if(curStep>=curSteps.length) completeLesson();
   else renderStep();
 }
 
 function completeLesson(){
-  const {u,l}=currentLesson;
-  const key=`${u}-${l}`;
-  if(!state.completed.includes(key))state.completed.push(key);
-  state.hearts=Math.min(5,lessonHearts+1);
+  const k=key(curY,curU,curL);
+  if(!state.completed.includes(k)) state.completed.push(k);
+  state.hearts=Math.min(5,lHearts+1);
   state.xp+=10;
-  state.stars+=Math.max(1,lessonHearts);
+  state.stars+=Math.max(1,lHearts);
   const today=new Date().toDateString();
   if(state.lastDate!==today){
     const y=new Date();y.setDate(y.getDate()-1);
@@ -627,28 +1400,53 @@ function completeLesson(){
     state.lastDate=today;
   }
   save();
-
-  document.getElementById('stepContent').innerHTML=`<div class="victory"><svg class="mascot" viewBox="0 0 200 200"><ellipse cx="100" cy="165" rx="50" ry="20" fill="rgba(0,0,0,.15)"/><rect x="65" y="100" width="70" height="60" rx="20" fill="#FFC800"/><circle cx="100" cy="80" r="42" fill="#FFD4A8"/><path d="M60 75 Q60 45 100 42 Q140 45 140 75 L140 80 Q140 82 138 82 L62 82 Q60 82 60 80 Z" fill="#1B5E20"/><ellipse cx="100" cy="45" rx="30" ry="5" fill="#2E7D32"/><path d="M82 82 Q85 78 88 82" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M112 82 Q115 78 118 82" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="75" cy="95" r="6" fill="#FF9999" opacity=".5"/><circle cx="125" cy="95" r="6" fill="#FF9999" opacity=".5"/><path d="M80 100 Q100 120 120 100" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h1>MASYAALLAH!</h1><p>${state.name} hebat banget!</p><div class="stars-row">${[1,2,3].map(i=>`<div class="star-big ${i<=lessonHearts?'lit':''}" style="animation-delay:${i*0.15}s">${ICONS.star}</div>`).join('')}</div><div class="victory-stats"><div class="victory-stat"><div class="n">+${Math.max(1,lessonHearts)}</div><div class="l">Bintang</div></div><div class="victory-stat"><div class="n">+10</div><div class="l">XP</div></div><div class="victory-stat"><div class="n">${state.streak}</div><div class="l">Hari</div></div></div></div>`;
+  document.getElementById('stepContent').innerHTML=`<div class="victory">
+    <div class="mascot-illus">${mascotSVG(currentMascotLevel())}</div>
+    <h1>MASYAALLAH!</h1>
+    <p>${state.name} hebat banget!</p>
+    <div class="stars-row">${[1,2,3].map(i=>`<div class="star-big ${i<=lHearts?'lit':''}" style="animation-delay:${i*0.15}s">${I.star}</div>`).join('')}</div>
+    <div class="victory-stats">
+      <div class="victory-stat"><div class="n">+${Math.max(1,lHearts)}</div><div class="l">Bintang</div></div>
+      <div class="victory-stat"><div class="n">+10</div><div class="l">XP</div></div>
+      <div class="victory-stat"><div class="n">${state.streak}</div><div class="l">Hari</div></div>
+    </div>
+  </div>`;
   document.getElementById('progFill').style.width='100%';
   document.getElementById('lessonBottom').innerHTML=`<button class="big-btn yellow" onclick="endLesson()">LANJUT!</button>`;
   confetti();
 }
 
 function failLesson(){
-  document.getElementById('stepContent').innerHTML=`<div class="victory"><div style="font-size:80px;margin:20px 0">💔</div><h1 style="color:#FF4B4B">Yah, kehabisan nyawa</h1><p>Ayo coba lagi bareng ayah/ibu</p></div>`;
+  document.getElementById('stepContent').innerHTML=`<div class="victory">
+    <div style="font-size:70px;margin:16px 0">💔</div>
+    <h1 style="color:#FF4B4B">Yah, kehabisan nyawa</h1>
+    <p>Ayo coba lagi bareng ayah/ibu</p>
+  </div>`;
   document.getElementById('lessonBottom').innerHTML=`<button class="big-btn" onclick="retryLesson()">COBA LAGI</button>`;
 }
 
-function retryLesson(){lessonHearts=5;currentStep=0;renderStep();}
+function retryLesson(){lHearts=5;curStep=0;renderStep();}
+function endLesson(){closeLesson();renderAll();}
 
-function endLesson(){closeLesson();renderPath();updateTopBar();}
+/* ====== TOAST POPUP ====== */
+let toastTimer=null;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2500);
+}
+function showLocked(){
+  showToast('Selesaikan pelajaran sebelumnya dulu ya!');
+}
 
-let currentUtterance=null;
+/* ====== AUDIO ====== */
 function playAudio(btn,text){
-  if(!('speechSynthesis' in window)){alert('Audio tidak didukung. Orang tua bisa bacakan!');return;}
+  if(!('speechSynthesis' in window)){alert('Audio tidak didukung.');return;}
   if(speechSynthesis.speaking){speechSynthesis.cancel();document.querySelectorAll('.play-btn').forEach(b=>b.classList.remove('playing'));return;}
   const u=new SpeechSynthesisUtterance(text);
-  u.lang='id-ID';u.rate=0.75;u.pitch=1.1;
+  u.lang='id-ID';u.rate=0.75;u.pitch=1.05;
   const voices=speechSynthesis.getVoices();
   const ar=voices.find(v=>v.lang.startsWith('ar'));
   const id=voices.find(v=>v.lang.startsWith('id'));
@@ -656,13 +1454,13 @@ function playAudio(btn,text){
   u.onstart=()=>btn.classList.add('playing');
   u.onend=()=>btn.classList.remove('playing');
   u.onerror=()=>btn.classList.remove('playing');
-  currentUtterance=u;
   speechSynthesis.speak(u);
 }
 
+/* ====== CONFETTI ====== */
 function confetti(){
   const colors=['#FFC800','#58CC02','#1CB0F6','#FF4B4B','#CE82FF','#FF86D5'];
-  for(let i=0;i<60;i++){
+  for(let i=0;i<50;i++){
     const c=document.createElement('div');c.className='confetti';
     c.style.background=colors[Math.floor(Math.random()*colors.length)];
     c.style.left=(Math.random()*100)+'vw';
@@ -676,45 +1474,93 @@ function confetti(){
   }
 }
 
+/* ====== PARENT SHEET ====== */
 function toggleParent(){
   const show=document.getElementById('parentSheet').classList.toggle('show');
   document.getElementById('overlay').classList.toggle('show',show);
   if(show){
-    document.getElementById('pSt1').textContent=state.completed.length;
-    document.getElementById('pSt2').textContent=state.stars;
-    document.getElementById('pSt3').textContent=Math.round((state.completed.length/48)*100)+'%';
-    document.getElementById('pSt4').textContent=state.streak;
-    document.getElementById('tipText').textContent=TIPS[new Date().getDate()%TIPS.length];
-    let cur='Semua sudah selesai!';
-    for(const u of UNITS){
-      for(let i=0;i<u.lessons.length;i++){
-        if(!isDone(u.n,i+1)&&isUnlocked(u.n,i+1)){cur=`Unit ${u.n} — ${u.lessons[i].t}`;break;}
-      }
-      if(cur!=='Semua sudah selesai!')break;
+    // Year progress
+    let yp='';
+    for(const y of YEARS){
+      const done = y.units.filter(u=>unitDone(y.n,u.n)).length;
+      const pct = Math.round((done/12)*100);
+      const yearColor = y.color;
+      const statusLabel = yearDone(y.n) ? '✓ LULUS' : (pct > 0 ? `${done}/12 bulan` : 'Belum dimulai');
+      yp += `<div class="year-stat">
+        <div class="ys-info">
+          <div class="ys-title">Tahun ${y.n} — ${y.title}</div>
+          <div class="ys-sub">${y.sub} · ${statusLabel}</div>
+        </div>
+        <div class="ys-bar"><div class="fill" style="width:${pct}%;background:${yearColor}"></div></div>
+        <div class="ys-pct" style="color:${yearColor}">${pct}%</div>
+      </div>`;
     }
-    document.getElementById('currentLesson').textContent=cur;
+    document.getElementById('yearProgress').innerHTML = yp;
+    document.getElementById('tipText').textContent=TIPS[new Date().getDate()%TIPS.length];
+    // Current lesson
+    let cur='Semua selesai!';
+    outer:for(const y of YEARS){
+      for(const u of y.units){
+        for(let i=0;i<4;i++){
+          if(!isDone(y.n,u.n,i+1)&&isUnlocked(y.n,u.n,i+1)){
+            cur=`Tahun ${y.n} Bulan ${u.n} — ${u.lessons[i].t}`;
+            break outer;
+          }
+        }
+      }
+    }
+    document.getElementById('currentLesson').textContent = cur;
+
+    // Week stats
+    const d=new Date();let tot=0;
+    for(let i=0;i<7;i++){
+      const wd=new Date(d);wd.setDate(d.getDate()-i);
+      const k=`${wd.getFullYear()}-${wd.getMonth()+1}-${wd.getDate()}`;
+      const pr=state.prayers[k]||{};
+      tot+=['subuh','dzuhur','ashar','maghrib','isya'].filter(p=>pr[p]).length;
+    }
+    document.getElementById('weekStats').textContent = `${tot}/35 sholat tercentang`;
   }
 }
 
 function resetProgress(){
-  if(!confirm('Reset semua progress?'))return;
-  if(!confirm('Beneran yakin?'))return;
-  const n=state.name;state=defaultState();state.name=n;state.started=true;save();
-  toggleParent();renderPath();updateTopBar();
+  if(!confirm('Reset semua progress? Yakin?'))return;
+  if(!confirm('Beneran? Semua hilang.'))return;
+  const n=state.name;state=def();state.name=n;state.started=true;save();
+  toggleParent();renderAll();
 }
 
-window.startApp=startApp;window.openLesson=openLesson;window.closeLesson=closeLesson;
-window.nextStep=nextStep;window.selectOpt=selectOpt;window.checkQuiz=checkQuiz;
-window.playAudio=playAudio;window.endLesson=endLesson;window.retryLesson=retryLesson;
-window.toggleParent=toggleParent;window.resetProgress=resetProgress;
+/* ====== EXPOSE TO WINDOW ====== */
+window.startApp=startApp;
+window.setMode=setMode;
+window.openLesson=openLesson;
+window.closeLesson=closeLesson;
+window.togglePrayer=togglePrayer;
+window.toggleExtra=toggleExtra;
+window.nextStep=nextStep;
+window.selectOpt=selectOpt;
+window.checkQuiz=checkQuiz;
+window.playAudio=playAudio;
+window.endLesson=endLesson;
+window.retryLesson=retryLesson;
+window.toggleParent=toggleParent;
+window.resetProgress=resetProgress;
+window.YEARS=YEARS;
+window.STEPS=STEPS;
+window.I=I;
+window.showLocked=showLocked;
+window.showToast=showToast;
 
+/* ====== INIT ====== */
 function init(){
+  // Always show mascot on welcome
+  document.getElementById('welcomeMascot').outerHTML = `<svg class="welcome-mascot" viewBox="0 0 200 200" id="welcomeMascot">${mascotSVG(1).replace(/<svg[^>]*>/,'').replace('</svg>','')}</svg>`;
   if(state.started){
-    welcome.style.display='none';
-    app.style.display='block';
+    document.getElementById('welcome').style.display='none';
+    document.getElementById('app').style.display='block';
     document.getElementById('parentBtn').style.display='grid';
     document.getElementById('nameInput').value=state.name;
-    renderPath();updateTopBar();
+    renderAll();
   }
   if('speechSynthesis' in window){
     speechSynthesis.getVoices();
@@ -722,7 +1568,7 @@ function init(){
   }
 }
 
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
 else init();
 </script>
 </body>
